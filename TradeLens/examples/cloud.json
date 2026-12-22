@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Deutsche Telekom",
+    "site": "München",
+    "date": "2026-02-04",
+    "topic": "慕尼黑 AI 工厂投运",
+    "quote": "In the Munich Industrial AI Cloud, computing and storage resources are now available for AI applications.",
+    "note": "计算和存储资源已开放。",
+    "next": "核查投运范围与运维方。",
+    "angle": "your cloud infrastructure projects",
+    "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/2/germany-s-first-ai-factory-for-industry",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Deutsche Telekom",
+    "site": "München",
+    "date": "2026-11-09",
+    "topic": "慕尼黑 AI 工厂扩容",
+    "quote": "Initial expansion phase sold out: Telekom is expanding Industrial AI Cloud with additional NVIDIA Blackwell Ultra systems (B300)",
+    "note": "电信运营商宣布扩容，公告点名 B300 系统。",
+    "next": "先查扩容批次和已确定的合作商，不能据此推断公开招标。",
+    "angle": "your cloud infrastructure projects",
+    "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/ai-demand-rises-deutsche-telekom-expands-ai-factory-in-munich",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Microsoft",
+    "site": "Deutschland",
+    "date": "2024-02",
+    "topic": "德国云基础设施投资",
+    "quote": "Microsoft investiert 3,2 Milliarden Euro, um KI-Infrastruktur und Cloud-Kapazitäten in Deutschland mehr als zu verdoppeln sowie Fachkräfte zu qualifizieren",
+    "note": "32 亿欧元计划涉及基础设施和人才培养。",
+    "next": "核对最新投入进度，避免把计划总额当作硬件预算。",
+    "angle": "your cloud infrastructure projects",
+    "url": "https://news.microsoft.com/de-de/fit-fuer-das-ki-zeitalter-microsoft-investiert-32-milliarden-euro-um-ki-infrastruktur-und-cloud-kapazitaeten-in-deutschland-mehr-als-zu-verdoppeln-sowie-fachkraefte-zu-qualifizieren/",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Google",
+    "site": "Dietzenbach",
+    "date": "2025-11-11",
+    "topic": "法兰克福附近新建站点",
+    "quote": "Neues Rechenzentrum in Dietzenbach: Wir errichten einen komplett neuen Standort nahe Frankfurt.",
+    "note": "Google 在迪岑巴赫建设新数据中心。",
+    "next": "查项目建设阶段和外部供应商准入信息。",
+    "angle": "your cloud infrastructure projects",
+    "url": "https://blog.google/intl/de-de/unternehmen/engagement/google-investiert-milliarden-in-deutschlands-digitale-zukunft/",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Amazon",
+    "site": "Frankfurt",
+    "date": "2024-06",
+    "topic": "AWS 法兰克福区域投资",
+    "quote": "plant AWS bis 2026 eine Investition in Höhe von 8,8 Milliarden Euro und entwickelt seine Cloud-Infrastruktur",
+    "note": "涉及 AWS 区域云基础设施投资，未单列 AI 专项。",
+    "next": "查实际支出和建设范围，区分一般云业务与 AI 业务。",
+    "angle": "your cloud infrastructure projects",
+    "url": "https://press.aboutamazon.com/de/2024/6/amazon-plant-10-milliarden-euro-in-arbeitsplaetze-und-innovationen-in-deutschland-zu-investieren",
+    "captured": "2026-12-22"
+  }
+]

@@ -1,0 +1,38 @@
+test_atomic_rollback (test_research.Research.test_atomic_rollback) ... ok
+test_cloud (test_research.Research.test_cloud) ... ok
+test_compare (test_research.Research.test_compare) ... ok
+test_conflict (test_research.Research.test_conflict) ... ok
+test_context (test_research.Research.test_context) ... ok
+test_csv (test_research.Research.test_csv) ... ok
+test_fts (test_research.Research.test_fts) ... ok
+test_migration (test_research.Research.test_migration) ... ok
+test_provider_protocol_through_transport (test_research.Research.test_provider_protocol_through_transport)
+Execute actual adapters, substituting network at HTTP transport only. ... ok
+test_same_domain_different_sites (test_research.Research.test_same_domain_different_sites) ... ok
+test_cancel_fences_worker (test_system.Durable.test_cancel_fences_worker) ... ok
+test_degraded_model (test_system.Durable.test_degraded_model) ... ok
+test_fencing_and_resume (test_system.Durable.test_fencing_and_resume) ... ok
+test_idempotency_race (test_system.Durable.test_idempotency_race) ... ok
+test_invalid_row_isolated (test_system.Durable.test_invalid_row_isolated) ... ok
+test_live_follow_up_and_retry (test_system.Durable.test_live_follow_up_and_retry) ... ok
+test_function_contract (test_system.Rules.test_function_contract) ... ok
+test_model_grounding (test_system.Rules.test_model_grounding) ... ok
+test_negative (test_system.Rules.test_negative) ... ok
+test_order_and_freshness (test_system.Rules.test_order_and_freshness) ... ok
+test_page_guard (test_system.Rules.test_page_guard) ... ok
+test_rebind (test_system.Rules.test_rebind) ... ok
+test_topic_alone_is_not_deployment (test_system.Rules.test_topic_alone_is_not_deployment) ... ok
+test_url (test_system.Rules.test_url) ... ok
+test_access (test_system.Web.test_access) ... ok
+test_bad_inputs (test_system.Web.test_bad_inputs) ... ok
+test_export_injection_and_concurrency (test_system.Web.test_export_injection_and_concurrency) ... ok
+test_missing (test_system.Web.test_missing) ... ok
+test_replay (test_system.Web.test_replay) ... ok
+test_workflow (test_system.Web.test_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.189s
+
+OK
+PASS: conflict guard, comparison, indexed search, source jump, local expansion, trace, cloud, brief download, CSV
+PASS: HTTP, search, review persistence, both downloads, JSON import, offline filter, mobile width

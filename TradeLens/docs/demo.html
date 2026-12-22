@@ -1,0 +1,2227 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TradeLens — 研究档案</title><style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #242520;
+  --muted: #74766f;
+  --line: #e3e3dd;
+  --red: #c34227;
+  --sub: #f7f7f3;
+  --tint: #fff3ed;
+  --mono: ui-monospace, Consolas, monospace;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    14px/1.6 "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  display: grid;
+  grid-template-columns: clamp(200px, 15.7vw, 270px) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p,
+blockquote,
+pre {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  outline-offset: 3px;
+}
+button,
+a,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  border: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  padding: 8px 11px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+button:hover {
+  background: #eaeae5;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+a {
+  color: var(--red);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  text-decoration: underline;
+}
+input,
+select,
+textarea {
+  background: white;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #d9dad3;
+  padding: 8px 10px;
+  border-radius: 6px;
+  accent-color: var(--red);
+}
+svg.icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+}
+[hidden] {
+  display: none !important;
+}
+.dark {
+  background: var(--ink);
+  color: white;
+}
+.dark:hover {
+  background: #44443e;
+}
+.red {
+  background: var(--red);
+  color: white;
+}
+.red:hover {
+  background: #aa3218;
+}
+.border {
+  border: 1px solid #dcdcd6;
+  background: white;
+}
+.row,
+header,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.space {
+  flex: 1;
+}
+.mono,
+.kicker,
+kbd {
+  font: 12px/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.kicker {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: var(--red);
+  font-weight: 600;
+}
+.mute,
+small {
+  color: var(--muted);
+  font-size: 13px;
+}
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 11px;
+  background: #ffffffab;
+  color: #888;
+}
+.cut {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.redtext,
+.risk {
+  color: var(--red);
+}
+.ok,
+.accepted {
+  color: #197451;
+}
+.rejected {
+  color: #9a6457;
+}
+nav {
+  background: #f5f5f1;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 15px 18px;
+  gap: 4px;
+}
+.brand {
+  height: 86px;
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: -1px;
+  padding-left: 8px;
+  flex: none;
+}
+.brand svg {
+  width: 31px;
+}
+.brand sup {
+  font: 10px var(--mono);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+nav button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 11px;
+  font-size: 14px;
+  color: #494a44;
+  min-width: 0;
+  padding: 9px 12px;
+}
+nav .dark {
+  justify-content: center;
+  margin-bottom: 17px;
+  color: white;
+}
+nav .active {
+  background: #e7e7e1;
+  color: #171914;
+  font-weight: 600;
+}
+nav .active svg,
+nav .current {
+  color: var(--red);
+}
+.navlabel {
+  border-top: 1px solid #e2e2dc;
+  padding: 22px 11px 8px;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #797b72;
+  letter-spacing: 0.6px;
+}
+.jobs {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+}
+.jobs button {
+  font-size: 13px;
+}
+.jobs .current {
+  background: #eeeae3;
+  font-weight: 600;
+}
+.dot {
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+.system {
+  padding: 10px;
+  font-size: 12px;
+  color: #686a61;
+  border-top: 1px solid var(--line);
+}
+main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 0 clamp(18px, 2.3vw, 44px);
+  height: 62px;
+  flex: none;
+  color: #646760;
+  font-size: 13px;
+}
+header b {
+  color: var(--ink);
+  font-weight: 500;
+}
+header button {
+  padding: 6px 10px;
+}
+.mobile {
+  display: none;
+}
+#desk {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.left,
+aside,
+.report {
+  overflow: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d8d9d3 transparent;
+}
+.left {
+  flex: 1;
+  padding: 0 clamp(20px, 2.4vw, 52px) 48px;
+}
+aside {
+  width: clamp(390px, 36%, 650px);
+  border-left: 1px solid var(--line);
+  background: #fafaf7;
+  display: flex;
+  flex-direction: column;
+}
+.hero {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: clamp(170px, 13.6vw, 235px);
+  gap: 4px;
+}
+.hero h1 {
+  font-size: clamp(30px, 2.2vw, 43px);
+  line-height: 1.25;
+  letter-spacing: -1.4px;
+  margin: 11px 0 13px;
+  overflow-wrap: anywhere;
+}
+.hero > div {
+  flex: 1;
+  min-width: 0;
+}
+.hero > svg {
+  width: 42%;
+  max-height: 210px;
+}
+.hero small {
+  font-size: 13px;
+}
+.flag {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  background: linear-gradient(#262622 33%, #bd3526 33% 66%, #e7b539 66%);
+  vertical-align: -1px;
+  margin-right: 8px;
+}
+.tabs {
+  display: flex;
+  gap: 23px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tabs button {
+  padding: 12px 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  color: #797a72;
+  gap: 6px;
+}
+.tabs button:hover {
+  color: var(--ink);
+  background: none;
+}
+.tabs .on {
+  border-color: var(--red);
+  color: var(--ink);
+  font-weight: 600;
+}
+.count {
+  font: 12px var(--mono);
+  color: #87877d;
+}
+.tools {
+  padding: 18px 0 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tools select {
+  font-size: 13px;
+  padding: 8px 6px;
+  max-width: 126px;
+}
+.search {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 130px;
+}
+.search svg {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  color: #787971;
+}
+.search input {
+  width: 100%;
+  padding-left: 36px;
+  font-size: 13px;
+  min-height: 38px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+th {
+  font-size: 12px;
+  font-weight: 400;
+  color: #81827d;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: clamp(14px, 1.23vw, 24px) 4px;
+  border-bottom: 1px solid #ecece7;
+  cursor: pointer;
+  font-size: 13px;
+}
+tr:hover td {
+  background: #f8f8f4;
+}
+.sel td,
+.sel:hover td {
+  background: var(--tint);
+}
+.sel td:first-child {
+  box-shadow: inset 3px 0 var(--red);
+}
+td:first-child,
+th:first-child {
+  padding-left: 13px;
+}
+td:first-child b {
+  font-size: clamp(15px, 1.05vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+td small {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.num {
+  font: 12px var(--mono);
+  color: #9d9e98;
+}
+.sel .num {
+  color: var(--red);
+}
+.signal {
+  font-size: 13px;
+}
+.score {
+  font: 600 14px var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ticks {
+  display: flex;
+  gap: 2px;
+}
+.ticks i {
+  width: 3px;
+  height: 12px;
+  background: #ddded7;
+}
+.ticks i.fill {
+  background: #63675b;
+}
+.sel .ticks .fill {
+  background: var(--red);
+}
+.status {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.status .dot {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: 2px;
+}
+.pending {
+  color: #82662b;
+}
+.foot {
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.readhead {
+  padding: 19px 6% 0;
+}
+.readhead h2 {
+  font-size: clamp(24px, 1.8vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+  margin: 12px 0 4px;
+}
+.readhead .tabs {
+  margin-top: 14px;
+  gap: 20px;
+}
+.readbody {
+  padding: 20px 6%;
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.readhead button,
+.compact {
+  padding: 5px;
+}
+.readhead .tabs button {
+  font-size: 13px;
+}
+.readhead,
+.decision {
+  flex: none;
+}
+.decision {
+  padding: 14px 6% 20px;
+  border-top: 1px solid var(--line);
+  background: #fafaf7;
+}
+.decision textarea {
+  resize: vertical;
+  width: 100%;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.decision select,
+.decision button {
+  font-size: 13px;
+}
+.decision button {
+  flex: 1;
+}
+.letter {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.article {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.article h3 {
+  font-size: 17px;
+  margin: 8px 0;
+}
+.article blockquote {
+  font:
+    clamp(17px, 1.22vw, 23px)/1.54 Georgia,
+    serif;
+  margin: 12px 0 9px;
+}
+.article p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #44463f;
+}
+.article a {
+  font-size: 12px;
+}
+.article mark {
+  background: #ffddbd;
+  color: inherit;
+  padding: 1px 0;
+}
+.article.focus {
+  outline: 1px dotted var(--red);
+  outline-offset: 4px;
+}
+.article:last-child {
+  border: 0;
+}
+.question {
+  margin: 0 0 20px;
+  border-left: 2px solid #ce4a29;
+  padding: 1px 0 1px 13px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.question b {
+  display: block;
+  font-size: 12px;
+  color: #b5381d;
+  letter-spacing: 0.75px;
+  margin-bottom: 3px;
+}
+.warn,
+#alert {
+  background: #fff0dc;
+  color: #8a441e;
+  padding: 12px 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.warn {
+  margin: 10px 0;
+}
+.report {
+  width: 100%;
+  padding: 42px clamp(25px, 6vw, 135px) 100px;
+}
+.report h1 {
+  margin: 6px 0 12px;
+  font-size: 32px;
+}
+.report h2 {
+  font-size: 19px;
+  margin: 23px 0 7px;
+}
+.report .item,
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 16px 0;
+  white-space: normal;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.item p,
+pre {
+  white-space: pre-wrap;
+  font: inherit;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  margin: 7px 0;
+}
+.bar {
+  height: 5px;
+  background: #e7e7de;
+  margin: 5px 0 15px;
+}
+.bar div {
+  height: 100%;
+  background: #c84c31;
+}
+.empty {
+  padding: 36px 0;
+  color: #77786f;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  color: var(--ink);
+  width: min(520px, 94%);
+}
+dialog::backdrop {
+  background: #191c195e;
+}
+dialog .fields label {
+  display: block;
+  margin: 13px 0;
+}
+dialog label input:not([type="checkbox"]),
+dialog label select {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+}
+dialog p {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #252821;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 7px;
+  z-index: 12;
+}
+summary {
+  font-weight: 600;
+  margin: 14px 0 7px;
+}
+summary:hover {
+  color: var(--red);
+}
+.report .search {
+  max-width: 640px;
+  margin: 20px 0;
+}
+.notice {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.notice h3 {
+  margin: 5px 0;
+}
+.notice p {
+  line-height: 1.8;
+}
+@media (min-width: 1650px) {
+  body {
+    font-size: 16px;
+  }
+  td,
+  .signal,
+  .article p,
+  .question,
+  nav button {
+    font-size: 15px;
+  }
+  td small,
+  .mute,
+  small,
+  .status,
+  th {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1360px) {
+  .num,
+  .ticks {
+    display: none;
+  }
+  .left {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+  aside {
+    width: 365px;
+  }
+  .tabs {
+    gap: 16px;
+  }
+  td:first-child,
+  th:first-child {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 1180px) {
+  body {
+    display: flex;
+  }
+  main {
+    flex: 1;
+  }
+  nav {
+    display: none;
+  }
+  .mobile {
+    display: inline-flex;
+  }
+  nav.show {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    width: 246px;
+    box-shadow: 0 0 0 100vw #1114;
+  }
+  .brand {
+    height: 66px;
+  }
+  .hero {
+    min-height: 158px;
+  }
+}
+@media (max-width: 900px) {
+  #desk {
+    display: block;
+    overflow: auto;
+  }
+  .left,
+  aside {
+    width: 100%;
+    overflow: visible;
+  }
+  .left {
+    padding-bottom: 16px;
+  }
+  aside {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .readbody {
+    overflow: visible;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+  .hero > svg {
+    width: 36%;
+  }
+  header {
+    height: 54px;
+    gap: 5px;
+    padding: 0 10px;
+  }
+  header .optional {
+    display: none;
+  }
+  header button {
+    padding: 6px;
+  }
+  .report {
+    padding: 26px 18px;
+  }
+  .report h1 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 590px) {
+  .hero small {
+    font-size: 11px;
+  }
+  .hero {
+    min-height: 145px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  .left {
+    padding: 0 12px;
+  }
+  .tools select {
+    max-width: 94px;
+  }
+  .tools .search {
+    min-width: 100%;
+  }
+  .tools {
+    padding: 12px 0 4px;
+  }
+  .tabs {
+    gap: 12px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  td .row {
+    gap: 0;
+  }
+  td:first-child b {
+    font-size: 14px;
+  }
+  td small,
+  .signal,
+  .status {
+    font-size: 11px;
+  }
+  th,
+  td {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  td:nth-child(4),
+  th:nth-child(4) {
+    display: none;
+  }
+  td:first-child,
+  th:first-child {
+    width: 40% !important;
+  }
+  .score {
+    font-size: 12px;
+  }
+  .status .dot {
+    display: none;
+  }
+  .foot {
+    font-size: 11px;
+  }
+  .readhead,
+  .readbody,
+  .decision {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .article blockquote {
+    font-size: 17px;
+  }
+  .kicker {
+    font-size: 10px;
+  }
+}
+nav .system button,
+nav .brand button {
+  width: auto;
+}
+.system {
+  white-space: nowrap;
+}
+.decision {
+  overflow-wrap: anywhere;
+}
+.report .item.row {
+  display: block;
+}
+.article .row a {
+  min-width: 0;
+}
+</style></head>
+<body><svg aria-hidden="true" style="display:none"><defs><symbol id="i-plus" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</symbol><symbol id="i-search" viewBox="0 0 24 24">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</symbol><symbol id="i-library" viewBox="0 0 24 24">
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</symbol><symbol id="i-panels-top-left" viewBox="0 0 24 24">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M9 21V9" />
+</symbol><symbol id="i-diff" viewBox="0 0 24 24">
+  <path d="M12 3v14" />
+  <path d="M5 10h14" />
+  <path d="M5 21h14" />
+</symbol><symbol id="i-scan-text" viewBox="0 0 24 24">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 8h8" />
+  <path d="M7 12h10" />
+  <path d="M7 16h6" />
+</symbol><symbol id="i-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol><symbol id="i-chevron-down" viewBox="0 0 24 24">
+  <path d="m6 9 6 6 6-6" />
+</symbol><symbol id="i-chevron-right" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol><symbol id="i-arrow-right" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</symbol><symbol id="i-arrow-left" viewBox="0 0 24 24">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</symbol><symbol id="i-chevron-left" viewBox="0 0 24 24">
+  <path d="m15 18-6-6 6-6" />
+</symbol><symbol id="i-chevron-up" viewBox="0 0 24 24">
+  <path d="m18 15-6-6-6 6" />
+</symbol><symbol id="i-panel-left-close" viewBox="0 0 24 24">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+  <path d="m16 15-3-3 3-3" />
+</symbol><symbol id="i-menu" viewBox="0 0 24 24">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-download" viewBox="0 0 24 24">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</symbol><symbol id="i-check" viewBox="0 0 24 24">
+  <path d="M20 6 9 17l-5-5" />
+</symbol><symbol id="i-list-filter" viewBox="0 0 24 24">
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</symbol><symbol id="i-file-text" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</symbol><symbol id="i-history" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</symbol><symbol id="i-copy" viewBox="0 0 24 24">
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</symbol><symbol id="i-inbox" viewBox="0 0 24 24">
+  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" />
+</symbol><symbol id="i-database" viewBox="0 0 24 24">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</symbol><symbol id="i-circle-check" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</symbol><symbol id="i-circle-alert" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" />
+</symbol><symbol id="i-globe" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</symbol><symbol id="i-book-open" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</symbol><symbol id="i-folder-open" viewBox="0 0 24 24">
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</symbol><symbol id="i-workflow" viewBox="0 0 24 24">
+  <rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" />
+</symbol><symbol id="i-files" viewBox="0 0 24 24">
+  <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
+</symbol><symbol id="i-highlighter" viewBox="0 0 24 24">
+  <path d="m9 11-6 6v3h9l3-3" />
+  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+</symbol><symbol id="i-mail" viewBox="0 0 24 24">
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M8 13h2" />
+  <path d="M14 13h2" />
+  <path d="M8 17h2" />
+  <path d="M14 17h2" />
+</symbol><symbol id="i-chart-no-axes-column" viewBox="0 0 24 24">
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</symbol><symbol id="i-clock-3" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6h4" />
+</symbol><symbol id="i-circle-dot" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="1" />
+  <circle cx="12" cy="12" r="10" />
+</symbol><symbol id="i-settings-2" viewBox="0 0 24 24">
+  <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</symbol><symbol id="i-command" viewBox="0 0 24 24">
+  <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+</symbol><symbol id="i-scan-search" viewBox="0 0 24 24">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="3" />
+  <path d="m16 16-1.9-1.9" />
+</symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24">
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</symbol><symbol id="i-layers-2" viewBox="0 0 24 24">
+  <path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" />
+  <path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" />
+</symbol><symbol id="i-file-search" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <circle cx="11.5" cy="14.5" r="2.5" />
+  <path d="M13.3 16.3 15 18" />
+</symbol><symbol id="i-corner-down-left" viewBox="0 0 24 24">
+  <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</symbol><symbol id="i-ellipsis" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" />
+</symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</symbol>
+<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V3" stroke="#494741" stroke-width=".85"/></pattern>
+<symbol id="robot" viewBox="0 0 300 170">
+<g stroke="#b7b5ac" stroke-width=".7" fill="none" stroke-dasharray="3 4"><circle cx="138" cy="82" r="75"/><path d="M14 150H294 M139 0V167 M10 38H278 M230 0V154 M65 110H284 M93 9V159"/><path d="M41 110A94 94 0 0 1 176 19M230 140A140 140 0 0 0 170 10"/></g>
+<g stroke="#40413e" fill="#fffefa" stroke-linejoin="round" stroke-width="1.35">
+<path d="M102 146v-6l8-5h58l9 5v6zM111 135v-9h56v9zM115 126l5-25h38l6 25z"/>
+<path fill="url(#hatch)" d="M151 135v-9l-6-24h13l6 24v9zM103 141h73v5h-73z"/>
+<path d="M119 110 75 46Q66 26 92 21l17 7 42 72-3 14z"/><path fill="url(#hatch)" d="M92 53 107 36l41 66-16 9z"/>
+<path d="M121 102 87 57l8-1 32 46z"/><circle cx="138" cy="107" r="19"/><circle cx="138" cy="107" r="14" fill="url(#hatch)"/><circle cx="138" cy="107" r="9"/><circle cx="138" cy="107" r="3"/>
+<path d="M76 28 81 18l21-1 19 10 52 12 14 4 19 5-4 25-36-4-3 3-13-2-2-5-60-10z"/>
+<path fill="url(#hatch)" d="M96 48l69 12 4-4 35 7-2 10-36-4-3 3-13-2-2-5-60-10z"/>
+<path d="M114 31l50 12-3 12-50-10zM162 56l6-17 9 2-6 18zM179 46l18 4-2 9-18-4z"/>
+<circle cx="92" cy="37" r="19"/><circle cx="92" cy="37" r="15" fill="url(#hatch)"/><circle cx="92" cy="37" r="11"/><circle cx="92" cy="37" r="5"/>
+<path d="M200 46l11 1 13 9-2 16-16 4-11-4zM211 50l-5 23M214 54l-3 14M223 57l11 4v11l-12-2zM226 73h9v9h-9z"/>
+<path fill="#343631" d="M219 82h23v5h-23zM219 89h4v13l5 5-2 1-7-5zM238 89h4v14l-7 5-2-1 5-5z"/>
+<path d="M101 96C48 64 57 4 113 14S176 27 193 46 M103 92C53 61 62 8 113 18S177 32 188 45" fill="none" stroke-width="1.8"/>
+</g><g stroke="#db482d" fill="none"><circle cx="230" cy="110" r="13"/><path d="M211 110h38m-19-20v40M138 98v18m-9-9h18M92 31v12m-6-6h12"/></g>
+<g font-family="monospace" font-size="7" fill="#a34c38"><text x="249" y="113">TCP</text><text x="33" y="35">J.02</text><text x="180" y="137">J.01</text></g></symbol>
+<symbol id="server" viewBox="0 0 300 170"><g stroke="#aaa8a1" stroke-width=".6" stroke-dasharray="4 4"><path d="M35 150H286M62 32h218M143 1v163M195 2v158"/></g>
+<g stroke="#46463f" fill="white"><g transform="translate(60,49)"><path d="M0 0 30-17 81-9 51 9z"/><path d="M51 9 81-9v96l-30 18z" fill="url(#hatch)"/><path d="M0 0 51 9v96L0 96z"/><path d="M4 6l43 7v6l-43-7z"/><circle cx="41" cy="15" r="1.3" fill="#db482d" stroke="none"/><path d="M4 15l43 7v6l-43-7z"/><circle cx="41" cy="24" r="1.3" fill="#db482d" stroke="none"/><path d="M4 24l43 7v6l-43-7z"/><circle cx="41" cy="33" r="1.3" fill="#db482d" stroke="none"/><path d="M4 33l43 7v6l-43-7z"/><circle cx="41" cy="42" r="1.3" fill="#db482d" stroke="none"/><path d="M4 42l43 7v6l-43-7z"/><circle cx="41" cy="51" r="1.3" fill="#db482d" stroke="none"/><path d="M4 51l43 7v6l-43-7z"/><circle cx="41" cy="60" r="1.3" fill="#db482d" stroke="none"/><path d="M4 60l43 7v6l-43-7z"/><circle cx="41" cy="69" r="1.3" fill="#db482d" stroke="none"/><path d="M4 69l43 7v6l-43-7z"/><circle cx="41" cy="78" r="1.3" fill="#db482d" stroke="none"/><path d="M4 78l43 7v6l-43-7z"/><circle cx="41" cy="87" r="1.3" fill="#db482d" stroke="none"/><path d="M4 87l43 7v6l-43-7z"/><circle cx="41" cy="96" r="1.3" fill="#db482d" stroke="none"/></g><g transform="translate(114,39)"><path d="M0 0 30-17 81-9 51 9z"/><path d="M51 9 81-9v96l-30 18z" fill="url(#hatch)"/><path d="M0 0 51 9v96L0 96z"/><path d="M4 6l43 7v6l-43-7z"/><circle cx="41" cy="15" r="1.3" fill="#db482d" stroke="none"/><path d="M4 15l43 7v6l-43-7z"/><circle cx="41" cy="24" r="1.3" fill="#db482d" stroke="none"/><path d="M4 24l43 7v6l-43-7z"/><circle cx="41" cy="33" r="1.3" fill="#db482d" stroke="none"/><path d="M4 33l43 7v6l-43-7z"/><circle cx="41" cy="42" r="1.3" fill="#db482d" stroke="none"/><path d="M4 42l43 7v6l-43-7z"/><circle cx="41" cy="51" r="1.3" fill="#db482d" stroke="none"/><path d="M4 51l43 7v6l-43-7z"/><circle cx="41" cy="60" r="1.3" fill="#db482d" stroke="none"/><path d="M4 60l43 7v6l-43-7z"/><circle cx="41" cy="69" r="1.3" fill="#db482d" stroke="none"/><path d="M4 69l43 7v6l-43-7z"/><circle cx="41" cy="78" r="1.3" fill="#db482d" stroke="none"/><path d="M4 78l43 7v6l-43-7z"/><circle cx="41" cy="87" r="1.3" fill="#db482d" stroke="none"/><path d="M4 87l43 7v6l-43-7z"/><circle cx="41" cy="96" r="1.3" fill="#db482d" stroke="none"/></g><g transform="translate(168,29)"><path d="M0 0 30-17 81-9 51 9z"/><path d="M51 9 81-9v96l-30 18z" fill="url(#hatch)"/><path d="M0 0 51 9v96L0 96z"/><path d="M4 6l43 7v6l-43-7z"/><circle cx="41" cy="15" r="1.3" fill="#db482d" stroke="none"/><path d="M4 15l43 7v6l-43-7z"/><circle cx="41" cy="24" r="1.3" fill="#db482d" stroke="none"/><path d="M4 24l43 7v6l-43-7z"/><circle cx="41" cy="33" r="1.3" fill="#db482d" stroke="none"/><path d="M4 33l43 7v6l-43-7z"/><circle cx="41" cy="42" r="1.3" fill="#db482d" stroke="none"/><path d="M4 42l43 7v6l-43-7z"/><circle cx="41" cy="51" r="1.3" fill="#db482d" stroke="none"/><path d="M4 51l43 7v6l-43-7z"/><circle cx="41" cy="60" r="1.3" fill="#db482d" stroke="none"/><path d="M4 60l43 7v6l-43-7z"/><circle cx="41" cy="69" r="1.3" fill="#db482d" stroke="none"/><path d="M4 69l43 7v6l-43-7z"/><circle cx="41" cy="78" r="1.3" fill="#db482d" stroke="none"/><path d="M4 78l43 7v6l-43-7z"/><circle cx="41" cy="87" r="1.3" fill="#db482d" stroke="none"/><path d="M4 87l43 7v6l-43-7z"/><circle cx="41" cy="96" r="1.3" fill="#db482d" stroke="none"/></g></g></symbol>
+</defs></svg>
+<nav id="rail"></nav><main><header id="top"></header><div id="alert" role="alert" hidden></div><div id="desk">正在打开研究档案…</div></main>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<script>window.EXTRAS=[{"id": "4630980874b449bebc7f5a5caea4989e", "status": "done", "error": null, "created": "2026-12-22T11:44:57+00:00", "gen": 1, "spec": {"ai": false, "asof": "2026-12-22", "market": "德国", "mode": "cloud", "product": "AI 数据中心", "alias": "德国 · AI 数据中心"}, "trace": [{"name": "检索计划", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00", "summary": "Germany data center expansion supplier announcement / Deutschland Rechenzentrum Ausbau Investition / 德国 AI 数据中心 扩容 投运 公告"}, {"name": "已核验资料回放", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "格式验证与信号分级", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "实体归并与评分", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "正反引文核查", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00", "summary": "标记 0 个对象"}], "inputs": 5, "invalid": 0, "leads": [{"comment": "", "draft": "Subject: A question about your cloud infrastructure projects\n\nHello Deutsche Telekom team,\n\nI am researching AI data center and would like to understand how your team evaluates potential partners for your cloud infrastructure projects. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "telekom.com", "evidence": [{"angle": "your cloud infrastructure projects", "basis": {"业务信号": 18, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/ai-demand-rises-deutsche-telekom-expands-ai-factory-in-munich", "captured": "2026-12-22", "date": "2026-11-09", "eid": "de2aa4f73528f3", "entity": "telekom.com", "fingerprint": "de2aa4f73528f30556466f7fa56aaa1be111f2b30735892b8665c12502836db8", "hit": "AI Cloud", "label": "扩容公告", "level": "expansion", "name": "Deutsche Telekom", "next": "先查扩容批次和已确定的合作商，不能据此推断公开招标。", "note": "电信运营商宣布扩容，公告点名 B300 系统。", "parent": "", "points": 88, "quote": "Initial expansion phase sold out: Telekom is expanding Industrial AI Cloud with additional NVIDIA Blackwell Ultra systems (B300)", "site": "München", "source": "curated", "topic": "慕尼黑 AI 工厂扩容", "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/ai-demand-rises-deutsche-telekom-expands-ai-factory-in-munich", "polarity": "positive"}, {"angle": "your cloud infrastructure projects", "basis": {"业务信号": 15, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/2/germany-s-first-ai-factory-for-industry", "captured": "2026-12-22", "date": "2026-02-04", "eid": "355f7b3fe7518a", "entity": "telekom.com", "fingerprint": "355f7b3fe7518a93859fe3c65542c29f8176eb7cd912e9bb2b683d25e50b05cd", "hit": "AI Cloud", "label": "设施投运", "level": "operation", "name": "Deutsche Telekom", "next": "核查投运范围与运维方。", "note": "计算和存储资源已开放。", "parent": "", "points": 85, "quote": "In the Munich Industrial AI Cloud, computing and storage resources are now available for AI applications.", "site": "München", "source": "curated", "topic": "慕尼黑 AI 工厂投运", "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/2/germany-s-first-ai-factory-for-industry", "polarity": "positive"}], "grade": "A", "id": "d4a344cf86b457b3", "lead": {"angle": "your cloud infrastructure projects", "basis": {"业务信号": 18, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/ai-demand-rises-deutsche-telekom-expands-ai-factory-in-munich", "captured": "2026-12-22", "date": "2026-11-09", "eid": "de2aa4f73528f3", "entity": "telekom.com", "fingerprint": "de2aa4f73528f30556466f7fa56aaa1be111f2b30735892b8665c12502836db8", "hit": "AI Cloud", "label": "扩容公告", "level": "expansion", "name": "Deutsche Telekom", "next": "先查扩容批次和已确定的合作商，不能据此推断公开招标。", "note": "电信运营商宣布扩容，公告点名 B300 系统。", "parent": "", "points": 88, "quote": "Initial expansion phase sold out: Telekom is expanding Industrial AI Cloud with additional NVIDIA Blackwell Ultra systems (B300)", "site": "München", "source": "curated", "topic": "慕尼黑 AI 工厂扩容", "url": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/ai-demand-rises-deutsche-telekom-expands-ai-factory-in-munich"}, "market": "德国", "name": "Deutsche Telekom", "reasons": {"业务信号": 18, "多页面": 5, "时效": 20, "来源": 15, "相关性": 35}, "rev": 0, "score": 93, "status": "pending", "conflicts": [], "flags": [], "blocked": false}, {"comment": "", "draft": "Subject: A question about your cloud infrastructure projects\n\nHello Google team,\n\nI am researching AI data center and would like to understand how your team evaluates potential partners for your cloud infrastructure projects. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "blog.google", "evidence": [{"angle": "your cloud infrastructure projects", "basis": {"业务信号": 14, "时效": 12, "来源": 15, "相关性": 35}, "canonical": "https://blog.google/intl/de-de/unternehmen/engagement/google-investiert-milliarden-in-deutschlands-digitale-zukunft/", "captured": "2026-12-22", "date": "2025-11-11", "eid": "1f2a53eee0e496", "entity": "blog.google", "fingerprint": "1f2a53eee0e496de6b46357e4957cebddf417506a55e633d9e5d9f6c495c9b94", "hit": "Rechenzentrum", "label": "建设进展", "level": "build", "name": "Google", "next": "查项目建设阶段和外部供应商准入信息。", "note": "Google 在迪岑巴赫建设新数据中心。", "parent": "", "points": 76, "quote": "Neues Rechenzentrum in Dietzenbach: Wir errichten einen komplett neuen Standort nahe Frankfurt.", "site": "Dietzenbach", "source": "curated", "topic": "法兰克福附近新建站点", "url": "https://blog.google/intl/de-de/unternehmen/engagement/google-investiert-milliarden-in-deutschlands-digitale-zukunft/", "polarity": "positive"}], "grade": "B", "id": "e3b3dc3a7d859c4a", "lead": {"angle": "your cloud infrastructure projects", "basis": {"业务信号": 14, "时效": 12, "来源": 15, "相关性": 35}, "canonical": "https://blog.google/intl/de-de/unternehmen/engagement/google-investiert-milliarden-in-deutschlands-digitale-zukunft/", "captured": "2026-12-22", "date": "2025-11-11", "eid": "1f2a53eee0e496", "entity": "blog.google", "fingerprint": "1f2a53eee0e496de6b46357e4957cebddf417506a55e633d9e5d9f6c495c9b94", "hit": "Rechenzentrum", "label": "建设进展", "level": "build", "name": "Google", "next": "查项目建设阶段和外部供应商准入信息。", "note": "Google 在迪岑巴赫建设新数据中心。", "parent": "", "points": 76, "quote": "Neues Rechenzentrum in Dietzenbach: Wir errichten einen komplett neuen Standort nahe Frankfurt.", "site": "Dietzenbach", "source": "curated", "topic": "法兰克福附近新建站点", "url": "https://blog.google/intl/de-de/unternehmen/engagement/google-investiert-milliarden-in-deutschlands-digitale-zukunft/"}, "market": "德国", "name": "Google", "reasons": {"业务信号": 14, "多页面": 0, "时效": 12, "来源": 15, "相关性": 35}, "rev": 0, "score": 76, "status": "pending", "conflicts": [], "flags": ["单页来源"], "blocked": false}, {"comment": "", "draft": "Subject: A question about your cloud infrastructure projects\n\nHello Amazon team,\n\nI am researching AI data center and would like to understand how your team evaluates potential partners for your cloud infrastructure projects. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "aboutamazon.com", "evidence": [{"angle": "your cloud infrastructure projects", "basis": {"业务信号": 7, "时效": 5, "来源": 15, "相关性": 35}, "canonical": "https://press.aboutamazon.com/de/2024/6/amazon-plant-10-milliarden-euro-in-arbeitsplaetze-und-innovationen-in-deutschland-zu-investieren", "captured": "2026-12-22", "date": "2024-06", "eid": "b76ca8532dc21b", "entity": "aboutamazon.com", "fingerprint": "b76ca8532dc21b4b4f412eefa50395e5bce5ec12f87c422cf7737d543a022ab9", "hit": "Cloud-Infrastruktur", "label": "规划线索", "level": "plan", "name": "Amazon", "next": "查实际支出和建设范围，区分一般云业务与 AI 业务。", "note": "涉及 AWS 区域云基础设施投资，未单列 AI 专项。", "parent": "", "points": 62, "quote": "plant AWS bis 2026 eine Investition in Höhe von 8,8 Milliarden Euro und entwickelt seine Cloud-Infrastruktur", "site": "Frankfurt", "source": "curated", "topic": "AWS 法兰克福区域投资", "url": "https://press.aboutamazon.com/de/2024/6/amazon-plant-10-milliarden-euro-in-arbeitsplaetze-und-innovationen-in-deutschland-zu-investieren", "polarity": "positive"}], "grade": "C", "id": "da458ac4faa37da8", "lead": {"angle": "your cloud infrastructure projects", "basis": {"业务信号": 7, "时效": 5, "来源": 15, "相关性": 35}, "canonical": "https://press.aboutamazon.com/de/2024/6/amazon-plant-10-milliarden-euro-in-arbeitsplaetze-und-innovationen-in-deutschland-zu-investieren", "captured": "2026-12-22", "date": "2024-06", "eid": "b76ca8532dc21b", "entity": "aboutamazon.com", "fingerprint": "b76ca8532dc21b4b4f412eefa50395e5bce5ec12f87c422cf7737d543a022ab9", "hit": "Cloud-Infrastruktur", "label": "规划线索", "level": "plan", "name": "Amazon", "next": "查实际支出和建设范围，区分一般云业务与 AI 业务。", "note": "涉及 AWS 区域云基础设施投资，未单列 AI 专项。", "parent": "", "points": 62, "quote": "plant AWS bis 2026 eine Investition in Höhe von 8,8 Milliarden Euro und entwickelt seine Cloud-Infrastruktur", "site": "Frankfurt", "source": "curated", "topic": "AWS 法兰克福区域投资", "url": "https://press.aboutamazon.com/de/2024/6/amazon-plant-10-milliarden-euro-in-arbeitsplaetze-und-innovationen-in-deutschland-zu-investieren"}, "market": "德国", "name": "Amazon", "reasons": {"业务信号": 7, "多页面": 0, "时效": 5, "来源": 15, "相关性": 35}, "rev": 0, "score": 62, "status": "pending", "conflicts": [], "flags": ["超过两年", "单页来源"], "blocked": false}, {"comment": "", "draft": "Subject: A question about your cloud infrastructure projects\n\nHello Microsoft team,\n\nI am researching AI data center and would like to understand how your team evaluates potential partners for your cloud infrastructure projects. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "microsoft.com", "evidence": [{"angle": "your cloud infrastructure projects", "basis": {"业务信号": 7, "时效": 5, "来源": 15, "相关性": 35}, "canonical": "https://news.microsoft.com/de-de/fit-fuer-das-ki-zeitalter-microsoft-investiert-32-milliarden-euro-um-ki-infrastruktur-und-cloud-kapazitaeten-in-deutschland-mehr-als-zu-verdoppeln-sowie-fachkraefte-zu-qualifizieren/", "captured": "2026-12-22", "date": "2024-02", "eid": "b99903f578bfa3", "entity": "microsoft.com", "fingerprint": "b99903f578bfa37206cd38dcc9d8125a7c1a9683f9faf83dd2cb2cc1947a455f", "hit": "KI-Infrastruktur", "label": "规划线索", "level": "plan", "name": "Microsoft", "next": "核对最新投入进度，避免把计划总额当作硬件预算。", "note": "32 亿欧元计划涉及基础设施和人才培养。", "parent": "", "points": 62, "quote": "Microsoft investiert 3,2 Milliarden Euro, um KI-Infrastruktur und Cloud-Kapazitäten in Deutschland mehr als zu verdoppeln sowie Fachkräfte zu qualifizieren", "site": "Deutschland", "source": "curated", "topic": "德国云基础设施投资", "url": "https://news.microsoft.com/de-de/fit-fuer-das-ki-zeitalter-microsoft-investiert-32-milliarden-euro-um-ki-infrastruktur-und-cloud-kapazitaeten-in-deutschland-mehr-als-zu-verdoppeln-sowie-fachkraefte-zu-qualifizieren/", "polarity": "positive"}], "grade": "C", "id": "24299f39915b1fa5", "lead": {"angle": "your cloud infrastructure projects", "basis": {"业务信号": 7, "时效": 5, "来源": 15, "相关性": 35}, "canonical": "https://news.microsoft.com/de-de/fit-fuer-das-ki-zeitalter-microsoft-investiert-32-milliarden-euro-um-ki-infrastruktur-und-cloud-kapazitaeten-in-deutschland-mehr-als-zu-verdoppeln-sowie-fachkraefte-zu-qualifizieren/", "captured": "2026-12-22", "date": "2024-02", "eid": "b99903f578bfa3", "entity": "microsoft.com", "fingerprint": "b99903f578bfa37206cd38dcc9d8125a7c1a9683f9faf83dd2cb2cc1947a455f", "hit": "KI-Infrastruktur", "label": "规划线索", "level": "plan", "name": "Microsoft", "next": "核对最新投入进度，避免把计划总额当作硬件预算。", "note": "32 亿欧元计划涉及基础设施和人才培养。", "parent": "", "points": 62, "quote": "Microsoft investiert 3,2 Milliarden Euro, um KI-Infrastruktur und Cloud-Kapazitäten in Deutschland mehr als zu verdoppeln sowie Fachkräfte zu qualifizieren", "site": "Deutschland", "source": "curated", "topic": "德国云基础设施投资", "url": "https://news.microsoft.com/de-de/fit-fuer-das-ki-zeitalter-microsoft-investiert-32-milliarden-euro-um-ki-infrastruktur-und-cloud-kapazitaeten-in-deutschland-mehr-als-zu-verdoppeln-sowie-fachkraefte-zu-qualifizieren/"}, "market": "德国", "name": "Microsoft", "reasons": {"业务信号": 7, "多页面": 0, "时效": 5, "来源": 15, "相关性": 35}, "rev": 0, "score": 62, "status": "pending", "conflicts": [], "flags": ["超过两年", "单页来源"], "blocked": false}], "queries": ["Germany data center expansion supplier announcement", "Deutschland Rechenzentrum Ausbau Investition", "德国 AI 数据中心 扩容 投运 公告"], "unique": 5, "version": "2026.12-r3", "warnings": [], "history": []}, {"id": "1163df6722914b849966f06a82e22e22", "status": "done", "error": null, "created": "2026-12-22T11:44:57+00:00", "gen": 1, "spec": {"ai": false, "asof": "2026-12-22", "market": "德国", "mode": "import", "product": "工业机器人", "alias": "矛盾引文练习 · 模拟"}, "trace": [{"name": "检索计划", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00", "summary": "Germany \"industrial robots\" manufacturing pilot factory / Deutschland \"Industrieroboter\" Produktion Investition / 德国 工业机器人 工厂 应用 采购 公告"}, {"name": "用户资料", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "格式验证与信号分级", "duration": 1, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "实体归并与评分", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "正反引文核查", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00", "summary": "标记 1 个对象"}], "inputs": 3, "invalid": 0, "leads": [{"comment": "", "draft": "", "entity": "atlas.example.org", "evidence": [{"angle": "", "basis": {"业务信号": 25, "时效": 20, "来源": 5, "相关性": 35}, "canonical": "https://atlas.example.org/news", "captured": "2026-12-22T11:44:57+00:00", "date": "2026-02-15", "eid": "ea8b6f5a7af00e", "entity": "atlas.example.org", "fingerprint": "ea8b6f5a7af00e10301001eeb4c60445352b2fe935a698d1fe0f04be474c0b8e", "hit": "industrial robots", "label": "已披露协议", "level": "agreement", "name": "Atlas（模拟）", "next": "", "note": "", "parent": "", "points": 85, "quote": "A purchase agreement for industrial robots has been signed for the Berlin site.", "site": "Berlin", "source": "import", "topic": "签署消息", "url": "https://atlas.example.org/news", "polarity": "positive"}, {"angle": "", "basis": {"业务信号": 0, "时效": 20, "来源": 5, "相关性": 35}, "canonical": "https://atlas.example.org/update", "captured": "2026-12-22T11:44:57+00:00", "date": "2026-04-12", "eid": "9dd264689fea30", "entity": "atlas.example.org", "fingerprint": "9dd264689fea309f43b04d3c2408981884c808f905d68d983a2bbf919bff266e", "hit": "industrial robots", "label": "信息不足", "level": "unknown", "name": "Atlas（模拟）", "next": "", "note": "", "parent": "", "points": 60, "quote": "There is no purchase agreement for industrial robots at the Berlin site.", "site": "Berlin", "source": "import", "topic": "后续澄清", "url": "https://atlas.example.org/update", "polarity": "negative"}], "grade": "待核", "id": "226b04ba484815c1", "lead": {"angle": "", "basis": {"业务信号": 25, "时效": 20, "来源": 5, "相关性": 35}, "canonical": "https://atlas.example.org/news", "captured": "2026-12-22T11:44:57+00:00", "date": "2026-02-15", "eid": "ea8b6f5a7af00e", "entity": "atlas.example.org", "fingerprint": "ea8b6f5a7af00e10301001eeb4c60445352b2fe935a698d1fe0f04be474c0b8e", "hit": "industrial robots", "label": "已披露协议", "level": "agreement", "name": "Atlas（模拟）", "next": "", "note": "", "parent": "", "points": 85, "quote": "A purchase agreement for industrial robots has been signed for the Berlin site.", "site": "Berlin", "source": "import", "topic": "签署消息", "url": "https://atlas.example.org/news"}, "market": "德国", "name": "Atlas（模拟）", "reasons": {"业务信号": 25, "多页面": 5, "时效": 20, "来源": 5, "相关性": 35}, "rev": 0, "score": 90, "status": "pending", "conflicts": [["ea8b6f5a7af00e", "9dd264689fea30"]], "flags": ["疑似矛盾", "主体待核"], "blocked": true}], "queries": ["Germany \"industrial robots\" manufacturing pilot factory", "Deutschland \"Industrieroboter\" Produktion Investition", "德国 工业机器人 工厂 应用 采购 公告"], "unique": 2, "version": "2026.12-r3", "warnings": ["发现同主题正反表述，请核实时间、对象与项目范围。"], "history": []}];window.SAMPLE={"id": "c77d94156f36459db6177c24a5a47c63", "status": "done", "error": null, "created": "2026-12-22T11:44:57+00:00", "gen": 1, "spec": {"ai": false, "asof": "2026-12-22", "market": "德国", "mode": "sample", "product": "工业机器人"}, "trace": [{"name": "检索计划", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00", "summary": "Germany \"industrial robots\" manufacturing pilot factory / Deutschland \"Industrieroboter\" Produktion Investition / 德国 工业机器人 工厂 应用 采购 公告"}, {"name": "已核验资料回放", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "格式验证与信号分级", "duration": 10, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "实体归并与评分", "duration": 0, "stamp": "2026-12-22T11:44:57+00:00"}, {"name": "正反引文核查", "duration": 2, "stamp": "2026-12-22T11:44:57+00:00", "summary": "标记 0 个对象"}], "inputs": 8, "invalid": 0, "leads": [{"comment": "", "draft": "Subject: A question about humanoid robot integration\n\nHello Schaeffler team,\n\nI am researching industrial robots and would like to understand how your team evaluates potential partners for humanoid robot integration. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "schaeffler.com", "evidence": [{"angle": "humanoid robot integration", "basis": {"业务信号": 25, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159744", "captured": "2026-12-22", "date": "2026-01-13", "eid": "6a7e717d4918a5", "entity": "schaeffler.com", "fingerprint": "6a7e717d4918a506d22df7cf374898d5d6dfbf612d7a91e2d56782602499b345", "hit": "humanoid", "label": "已披露协议", "level": "agreement", "name": "Schaeffler", "next": "已有合作方，先核实外围检测、集成与运维是否有外部合作通道。", "note": "公告披露人形机器人采购协议，适用范围为全球生产网络，未指定德国单厂。", "parent": "", "points": 95, "quote": "Partnership includes supply agreement for actuators and purchase agreement for humanoids for Schaeffler’s global production network", "site": "全球生产网络", "source": "curated", "topic": "人形机器人采购协议", "url": "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159744", "polarity": "positive"}, {"angle": "humanoid robot integration", "basis": {"业务信号": 10, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://www.schaeffler.com/de/investor-relations/veranstaltungen-publikationen/ir-mitteilungen/ir_releases_detail.jsp?id=88184988", "captured": "2026-12-22", "date": "2026-04-22", "eid": "808e589e8901fb", "entity": "schaeffler.com", "fingerprint": "808e589e8901fb255834c633eeafceff32dd166be9cea6bb262c50dc138f230c", "hit": "humanoid", "label": "技术应用", "level": "use", "name": "Schaeffler", "next": "核对现有供应体系与合作边界。", "note": "与 Hexagon Robotics 的合作涉及执行器供货及人形机器人集成。", "parent": "", "points": 80, "quote": "Partnership covers supply agreement for rotary actuators and integration of AEON humanoids into global production network", "site": "全球生产网络", "source": "curated", "topic": "人形机器人集成", "url": "https://www.schaeffler.com/de/investor-relations/veranstaltungen-publikationen/ir-mitteilungen/ir_releases_detail.jsp?id=88184988", "polarity": "positive"}], "grade": "A", "id": "522b4a1cd955a379", "lead": {"angle": "humanoid robot integration", "basis": {"业务信号": 25, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159744", "captured": "2026-12-22", "date": "2026-01-13", "eid": "6a7e717d4918a5", "entity": "schaeffler.com", "fingerprint": "6a7e717d4918a506d22df7cf374898d5d6dfbf612d7a91e2d56782602499b345", "hit": "humanoid", "label": "已披露协议", "level": "agreement", "name": "Schaeffler", "next": "已有合作方，先核实外围检测、集成与运维是否有外部合作通道。", "note": "公告披露人形机器人采购协议，适用范围为全球生产网络，未指定德国单厂。", "parent": "", "points": 95, "quote": "Partnership includes supply agreement for actuators and purchase agreement for humanoids for Schaeffler’s global production network", "site": "全球生产网络", "source": "curated", "topic": "人形机器人采购协议", "url": "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159744"}, "market": "德国", "name": "Schaeffler", "reasons": {"业务信号": 25, "多页面": 5, "时效": 20, "来源": 15, "相关性": 35}, "rev": 0, "score": 100, "status": "pending", "conflicts": [], "flags": [], "blocked": false}, {"comment": "", "draft": "Subject: A question about robotic grinding\n\nHello Audi team,\n\nI am researching industrial robots and would like to understand how your team evaluates potential partners for robotic grinding. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "audi-mediacenter.com", "evidence": [{"angle": "robotic grinding", "basis": {"业务信号": 10, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/36739/file/7895f1c5936bb20c2c19e5abee2c0d9172962c29/260317_Audi_in_Neckarsulm_2026_EN.pdf", "captured": "2026-12-22", "date": "2026-03", "eid": "904ca61af9671e", "entity": "audi-mediacenter.com", "fingerprint": "904ca61af9671e36d99093df066ffa4a0da92ca16dc70e1704d60d3293813a16", "hit": "robot", "label": "技术应用", "level": "use", "name": "Audi", "next": "核对打磨工具寿命、换刀频率和检测接口。", "note": "内卡苏尔姆工厂使用 AI 控制的打磨机器人清除焊接飞溅。", "parent": "", "points": 80, "quote": "An AI-controlled grinding robot takes over the ergonomically challenging task of removing the weld spatter.", "site": "Neckarsulm", "source": "curated", "topic": "焊接飞溅清理", "url": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/36739/file/7895f1c5936bb20c2c19e5abee2c0d9172962c29/260317_Audi_in_Neckarsulm_2026_EN.pdf#page=2", "polarity": "positive"}], "grade": "B", "id": "5e2500fbf4c94d83", "lead": {"angle": "robotic grinding", "basis": {"业务信号": 10, "时效": 20, "来源": 15, "相关性": 35}, "canonical": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/36739/file/7895f1c5936bb20c2c19e5abee2c0d9172962c29/260317_Audi_in_Neckarsulm_2026_EN.pdf", "captured": "2026-12-22", "date": "2026-03", "eid": "904ca61af9671e", "entity": "audi-mediacenter.com", "fingerprint": "904ca61af9671e36d99093df066ffa4a0da92ca16dc70e1704d60d3293813a16", "hit": "robot", "label": "技术应用", "level": "use", "name": "Audi", "next": "核对打磨工具寿命、换刀频率和检测接口。", "note": "内卡苏尔姆工厂使用 AI 控制的打磨机器人清除焊接飞溅。", "parent": "", "points": 80, "quote": "An AI-controlled grinding robot takes over the ergonomically challenging task of removing the weld spatter.", "site": "Neckarsulm", "source": "curated", "topic": "焊接飞溅清理", "url": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/36739/file/7895f1c5936bb20c2c19e5abee2c0d9172962c29/260317_Audi_in_Neckarsulm_2026_EN.pdf#page=2"}, "market": "德国", "name": "Audi", "reasons": {"业务信号": 10, "多页面": 0, "时效": 20, "来源": 15, "相关性": 35}, "rev": 0, "score": 80, "status": "pending", "conflicts": [], "flags": ["单页来源"], "blocked": false}, {"comment": "", "draft": "Subject: A question about intralogistics pilots\n\nHello Mercedes-Benz team,\n\nI am researching industrial robots and would like to understand how your team evaluates potential partners for intralogistics pilots. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "mercedes-benz.com", "evidence": [{"angle": "intralogistics pilots", "basis": {"业务信号": 16, "时效": 12, "来源": 15, "相关性": 35}, "canonical": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html", "captured": "2026-12-22", "date": "2025-03-18", "eid": "e2b0f89096dec0", "entity": "mercedes-benz.com", "fingerprint": "e2b0f89096dec095139d108592eb11acf5ae9c9681505fcecd2044ae3a387462", "hit": "robot", "label": "试验或验证", "level": "pilot", "name": "Mercedes-Benz", "next": "核实试点是否扩大及安全验证由谁负责。", "note": "公司披露人形机器人试验，首先关注厂内物流重复任务。", "parent": "", "points": 78, "quote": "Mercedes-Benz is currently testing the integration of humanoid robots in production with an initial focus on repetitive tasks within intralogistics.", "site": "Berlin", "source": "curated", "topic": "厂内物流试验", "url": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html", "polarity": "positive"}], "grade": "B", "id": "7e85d453084a64a2", "lead": {"angle": "intralogistics pilots", "basis": {"业务信号": 16, "时效": 12, "来源": 15, "相关性": 35}, "canonical": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html", "captured": "2026-12-22", "date": "2025-03-18", "eid": "e2b0f89096dec0", "entity": "mercedes-benz.com", "fingerprint": "e2b0f89096dec095139d108592eb11acf5ae9c9681505fcecd2044ae3a387462", "hit": "robot", "label": "试验或验证", "level": "pilot", "name": "Mercedes-Benz", "next": "核实试点是否扩大及安全验证由谁负责。", "note": "公司披露人形机器人试验，首先关注厂内物流重复任务。", "parent": "", "points": 78, "quote": "Mercedes-Benz is currently testing the integration of humanoid robots in production with an initial focus on repetitive tasks within intralogistics.", "site": "Berlin", "source": "curated", "topic": "厂内物流试验", "url": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html"}, "market": "德国", "name": "Mercedes-Benz", "reasons": {"业务信号": 16, "多页面": 0, "时效": 12, "来源": 15, "相关性": 35}, "rev": 0, "score": 78, "status": "pending", "conflicts": [], "flags": ["单页来源"], "blocked": false}, {"comment": "", "draft": "Subject: A question about paint-shop inspection\n\nHello BMW Group team,\n\nI am researching industrial robots and would like to understand how your team evaluates potential partners for paint-shop inspection. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "bmwgroup.com", "evidence": [{"angle": "paint-shop inspection", "basis": {"业务信号": 10, "时效": 5, "来源": 15, "相关性": 35}, "canonical": "https://www.press.bmwgroup.com/deutschland/article/detail/T0411621DE/automatisierte-oberflaechenbearbeitung-im-bmw-group-werk-regensburg-%E2%80%93-digitaler-dreiklang-in-der-lackiererei?language=de", "captured": "2026-12-22", "date": "2023-05-02", "eid": "2b4da4a21c96c7", "entity": "bmwgroup.com", "fingerprint": "2b4da4a21c96c794aedf87d978208b80c8210c7fd20dcd7d151c94761ed71d15", "hit": "robot", "label": "技术应用", "level": "use", "name": "BMW Group", "next": "确认现有系统的维护周期及视觉检测集成商。", "note": "雷根斯堡工厂采用 AI 控制的机器人处理漆面。", "parent": "", "points": 65, "quote": "KI-gesteuerte Roboter bearbeiten jedes Fahrzeug individuell nach objektiven Qualitätsstandards", "site": "Regensburg", "source": "curated", "topic": "自动化漆面处理", "url": "https://www.press.bmwgroup.com/deutschland/article/detail/T0411621DE/automatisierte-oberflaechenbearbeitung-im-bmw-group-werk-regensburg-%E2%80%93-digitaler-dreiklang-in-der-lackiererei?language=de", "polarity": "positive"}], "grade": "B", "id": "4abc623fc13c1fb5", "lead": {"angle": "paint-shop inspection", "basis": {"业务信号": 10, "时效": 5, "来源": 15, "相关性": 35}, "canonical": "https://www.press.bmwgroup.com/deutschland/article/detail/T0411621DE/automatisierte-oberflaechenbearbeitung-im-bmw-group-werk-regensburg-%E2%80%93-digitaler-dreiklang-in-der-lackiererei?language=de", "captured": "2026-12-22", "date": "2023-05-02", "eid": "2b4da4a21c96c7", "entity": "bmwgroup.com", "fingerprint": "2b4da4a21c96c794aedf87d978208b80c8210c7fd20dcd7d151c94761ed71d15", "hit": "robot", "label": "技术应用", "level": "use", "name": "BMW Group", "next": "确认现有系统的维护周期及视觉检测集成商。", "note": "雷根斯堡工厂采用 AI 控制的机器人处理漆面。", "parent": "", "points": 65, "quote": "KI-gesteuerte Roboter bearbeiten jedes Fahrzeug individuell nach objektiven Qualitätsstandards", "site": "Regensburg", "source": "curated", "topic": "自动化漆面处理", "url": "https://www.press.bmwgroup.com/deutschland/article/detail/T0411621DE/automatisierte-oberflaechenbearbeitung-im-bmw-group-werk-regensburg-%E2%80%93-digitaler-dreiklang-in-der-lackiererei?language=de"}, "market": "德国", "name": "BMW Group", "reasons": {"业务信号": 10, "多页面": 0, "时效": 5, "来源": 15, "相关性": 35}, "rev": 0, "score": 65, "status": "pending", "conflicts": [], "flags": ["超过两年", "单页来源"], "blocked": false}, {"comment": "", "draft": "Subject: A question about robot-assisted production\n\nHello Porsche team,\n\nI am researching industrial robots and would like to understand how your team evaluates potential partners for robot-assisted production. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "porsche.com", "evidence": [{"angle": "robot-assisted production", "basis": {"业务信号": 10, "时效": 0, "来源": 15, "相关性": 35}, "canonical": "https://newsroom.porsche.com/en/2022/company/porsche-leipzig-location-production-plant-diamond-christophorus-402-29828.html", "captured": "2026-12-22", "date": "2022-10-03", "eid": "5c5272e9630b28", "entity": "porsche.com", "fingerprint": "5c5272e9630b286057dbb23e1c6382b4a3d21d2076a8d6aed073332b1aa83c20", "hit": "robot", "label": "技术应用", "level": "use", "name": "Porsche", "next": "补查近期工厂更新，再判断是否值得接触。", "note": "莱比锡工厂披露过机器人辅助生产的应用。", "parent": "", "points": 60, "quote": "The Porsche plant in Leipzig uses special state-of-the-art robots, which simplify work for the employees.", "site": "Leipzig", "source": "curated", "topic": "生产辅助", "url": "https://newsroom.porsche.com/en/2022/company/porsche-leipzig-location-production-plant-diamond-christophorus-402-29828.html", "polarity": "positive"}, {"angle": "body shop automation", "basis": {"业务信号": 10, "时效": 0, "来源": 15, "相关性": 35}, "canonical": "https://newsroom.porsche.com/en/products/made-perfect-1-the-body-of-the-macan-10763.html", "captured": "2026-12-22", "date": "2014-08-28", "eid": "0c1dee34ccc36a", "entity": "porsche.com", "fingerprint": "0c1dee34ccc36a154de919f44d0a9c614bdc64bab638d70954d011775eab7159", "hit": "robot", "label": "技术应用", "level": "use", "name": "Porsche", "next": "历史背景，需更新。", "note": "历史报道记录了莱比锡工厂车身车间的机器人作业。", "parent": "", "points": 60, "quote": "At station 1810 in the new body construction area of Porsche’s Leipzig plant, three yellow robots perform their perfect choreography.", "site": "Leipzig", "source": "curated", "topic": "车身焊接", "url": "https://newsroom.porsche.com/en/products/made-perfect-1-the-body-of-the-macan-10763.html", "polarity": "positive"}], "grade": "B", "id": "fb123661506f75f6", "lead": {"angle": "robot-assisted production", "basis": {"业务信号": 10, "时效": 0, "来源": 15, "相关性": 35}, "canonical": "https://newsroom.porsche.com/en/2022/company/porsche-leipzig-location-production-plant-diamond-christophorus-402-29828.html", "captured": "2026-12-22", "date": "2022-10-03", "eid": "5c5272e9630b28", "entity": "porsche.com", "fingerprint": "5c5272e9630b286057dbb23e1c6382b4a3d21d2076a8d6aed073332b1aa83c20", "hit": "robot", "label": "技术应用", "level": "use", "name": "Porsche", "next": "补查近期工厂更新，再判断是否值得接触。", "note": "莱比锡工厂披露过机器人辅助生产的应用。", "parent": "", "points": 60, "quote": "The Porsche plant in Leipzig uses special state-of-the-art robots, which simplify work for the employees.", "site": "Leipzig", "source": "curated", "topic": "生产辅助", "url": "https://newsroom.porsche.com/en/2022/company/porsche-leipzig-location-production-plant-diamond-christophorus-402-29828.html"}, "market": "德国", "name": "Porsche", "reasons": {"业务信号": 10, "多页面": 5, "时效": 0, "来源": 15, "相关性": 35}, "rev": 0, "score": 65, "status": "pending", "conflicts": [], "flags": ["超过两年"], "blocked": false}, {"comment": "", "draft": "Subject: A question about production line retrofits\n\nHello Volkswagen team,\n\nI am researching industrial robots and would like to understand how your team evaluates potential partners for production line retrofits. Are there technical requirements or a supplier registration process that we should review first?\n\nIf a different team handles these questions, could you point me to the appropriate public channel?\n\nBest regards,\n[Your name]", "entity": "volkswagen-newsroom.com", "evidence": [{"angle": "production line retrofits", "basis": {"业务信号": 7, "时效": 0, "来源": 15, "相关性": 35}, "canonical": "https://www.volkswagen-newsroom.com/en/production-start-of-volkswagen-id3-6348/facts-and-figures-6354", "captured": "2026-12-22", "date": "2019-11-01", "eid": "f7ad63cf549d61", "entity": "volkswagen-newsroom.com", "fingerprint": "f7ad63cf549d61a0965935d22e4187504898dc782146a96f0dce67b8920512b6", "hit": "robot", "label": "规划线索", "level": "plan", "name": "Volkswagen", "next": "先查当前产线和改造计划，不沿用旧数量估算需求。", "note": "茨维考工厂当年的规划提及生产机器人，也明确会复用已有设备。", "parent": "", "points": 57, "quote": "1,700 production robots will be used at Zwickau. Much of the existing equipment will be reused", "site": "Zwickau", "source": "curated", "topic": "历史产线改造", "url": "https://www.volkswagen-newsroom.com/en/production-start-of-volkswagen-id3-6348/facts-and-figures-6354", "polarity": "positive"}], "grade": "C", "id": "5c82c0449709d5c4", "lead": {"angle": "production line retrofits", "basis": {"业务信号": 7, "时效": 0, "来源": 15, "相关性": 35}, "canonical": "https://www.volkswagen-newsroom.com/en/production-start-of-volkswagen-id3-6348/facts-and-figures-6354", "captured": "2026-12-22", "date": "2019-11-01", "eid": "f7ad63cf549d61", "entity": "volkswagen-newsroom.com", "fingerprint": "f7ad63cf549d61a0965935d22e4187504898dc782146a96f0dce67b8920512b6", "hit": "robot", "label": "规划线索", "level": "plan", "name": "Volkswagen", "next": "先查当前产线和改造计划，不沿用旧数量估算需求。", "note": "茨维考工厂当年的规划提及生产机器人，也明确会复用已有设备。", "parent": "", "points": 57, "quote": "1,700 production robots will be used at Zwickau. Much of the existing equipment will be reused", "site": "Zwickau", "source": "curated", "topic": "历史产线改造", "url": "https://www.volkswagen-newsroom.com/en/production-start-of-volkswagen-id3-6348/facts-and-figures-6354"}, "market": "德国", "name": "Volkswagen", "reasons": {"业务信号": 7, "多页面": 0, "时效": 0, "来源": 15, "相关性": 35}, "rev": 0, "score": 57, "status": "pending", "conflicts": [], "flags": ["超过两年", "单页来源"], "blocked": false}], "queries": ["Germany \"industrial robots\" manufacturing pilot factory", "Deutschland \"Industrieroboter\" Produktion Investition", "德国 工业机器人 工厂 应用 采购 公告"], "unique": 8, "version": "2026.12-r3", "warnings": [], "history": []};
+"use strict";
+const $ = (x) => document.getElementById(x),
+  esc = (s) =>
+    String(s ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+const icon = (n) =>
+  '<svg class="icon" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const btn = (act, title, svg = "", cl = "", label = "") =>
+  '<button type="button" ' +
+  (["save", "add", "xlsx", "html"].includes(act) ? 'id="' + act + '" ' : "") +
+  'data-act="' +
+  esc(act) +
+  '" class="' +
+  cl +
+  '" ' +
+  (label ? 'aria-label="' + esc(label) + '" title="' + esc(label) + '"' : "") +
+  ">" +
+  (svg ? icon(svg) : "") +
+  title +
+  "</button>";
+const opt = (id, label, current) =>
+  '<option value="' +
+  esc(id) +
+  '" ' +
+  (current === id ? "selected" : "") +
+  ">" +
+  esc(label) +
+  "</option>";
+const offline = !!window.SAMPLE,
+  states = { pending: "待复核", accepted: "已保留", rejected: "已排除" },
+  modes = {
+    archive: "档案复查",
+    sample: "专题回放",
+    cloud: "专题回放",
+    import: "资料导入",
+    live: "联网检索",
+  },
+  phase = {
+    done: "已完成",
+    failed: "失败",
+    cancelled: "已取消",
+    queued: "等待中",
+    running: "正在执行",
+  };
+const pages = {
+  desk: ["研究工作台", "panels-top-left"],
+  library: ["证据检索", "scan-search"],
+  compare: ["版本比较", "diff"],
+  trace: ["执行记录", "activity"],
+  brief: ["研究简报", "file-text"],
+};
+const sources = {
+  archive: "历史原文",
+  curated: "官网摘录",
+  page: "网页正文",
+  snippet: "检索摘要",
+  import: "导入资料",
+};
+let job,
+  files = [],
+  current = "",
+  config = {},
+  token = "",
+  section = "desk",
+  tab = "all",
+  panel = "evidence",
+  query = "",
+  state = "",
+  grade = "",
+  sort = "score",
+  shown = [],
+  focus = "",
+  pending = 0,
+  toastTimer,
+  loadVersion = 0,
+  searchVersion = 0;
+const space = '<span class="space"></span>',
+  local = () => [window.SAMPLE, ...(window.EXTRAS || [])],
+  selected = () => shown.find((l) => l.id === current);
+function notify(msg) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = msg;
+  $("toast").hidden = false;
+  toastTimer = setTimeout(() => ($("toast").hidden = true), 2600);
+}
+function err(e) {
+  if ($("modal").open && $("tip")) {
+    $("tip").textContent = e.message;
+    return;
+  }
+  $("alert").textContent = e.message;
+  $("alert").hidden = false;
+}
+async function api(path, data, binary = false, headers = {}) {
+  const r = await fetch("/api/" + path, {
+    method: data ? "POST" : "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "X-TradeLens-Key": token,
+      ...headers,
+    },
+    body: data ? JSON.stringify(data) : undefined,
+  });
+  if (r.status === 401 && !token) {
+    token = prompt("请输入本地访问密钥") || "";
+    if (token) return api(path, data, binary, headers);
+  }
+  if (!r.ok) {
+    const d = (await r.json()).detail;
+    throw Error(typeof d === "string" ? d : "请检查 JSON 字段、数据类型和长度");
+  }
+  return binary ? r.blob() : r.json();
+}
+const path = () => "jobs/" + job.id;
+async function load(id, lid = "", eid = "", page = "desk") {
+  const v = ++loadVersion;
+  clearTimeout(pending);
+  const j = offline
+    ? local().find((x) => x.id === id)
+    : await api("jobs/" + id);
+  if (v !== loadVersion) return;
+  job = j;
+  section = page;
+  panel = "evidence";
+  current = lid;
+  focus = eid;
+  query = grade = state = "";
+  tab = "all";
+  sort = "score";
+  $("alert").hidden = true;
+  rail();
+  render();
+  if (["queued", "running"].includes(j.status))
+    pending = setTimeout(() => load(id).catch(err), 1000);
+}
+async function refresh(id) {
+  files = offline
+    ? local().map((j) => ({ id: j.id, ...j.spec, status: j.status }))
+    : await api("jobs");
+  await load(id || files[0].id);
+}
+function rail() {
+  $("rail").innerHTML =
+    '<div class="brand"><svg viewBox="0 0 34 34" fill="none"><circle cx="15" cy="15" r="12" stroke="#242520" stroke-width="3"/><path d="M23 23l9 9" stroke="#242520" stroke-width="4"/><path stroke="#d44526" stroke-width="3.2" d="M0 17h11l5-9 3 13 5-9h10"/></svg>TradeLens<sup>02</sup>' +
+    space +
+    btn("hide", "", "x", "mobile", "关闭导航") +
+    "</div>" +
+    (offline
+      ? btn("switch", "切换专题", "layers-2", "dark")
+      : btn("add", "新建调研", "plus", "dark")) +
+    Object.entries(pages)
+      .filter(([k]) => k !== "compare" || !offline)
+      .map(([k, [name, i]]) =>
+        btn(
+          "page:" + k,
+          name + space + (k === "library" ? "<kbd>/</kbd>" : ""),
+          i,
+          section === k ? "active" : "",
+        ),
+      )
+      .join("") +
+    '<div class="navlabel">研究档案　' +
+    files.length +
+    '</div><div class="jobs">' +
+    files
+      .map((f, i) =>
+        btn(
+          "load:" + f.id,
+          '<span class="dot"></span><span class="cut">' +
+            esc(f.alias || f.market + " · " + f.product) +
+            "</span>" +
+            (files.filter((y) => y.product === f.product).length > 1 && !offline
+              ? '<span class="mono">' + f.id.slice(0, 4) + "</span>"
+              : ""),
+          "",
+          "" + (f.id === job.id ? "current" : ""),
+          "档案 " + (i + 1) + " / " + f.id.slice(0, 7),
+        ),
+      )
+      .join("") +
+    '</div><div class="system row"><i class="dot ok"></i>' +
+    (offline ? "离线阅读 · 只读" : "本地服务已连接") +
+    space +
+    btn("help", "", "circle-alert", "compact", "使用说明") +
+    "</div>";
+}
+function render() {
+  const s = job.spec;
+  $("top").innerHTML =
+    btn("menu", "", "menu", "mobile", "导航") +
+    '<span class="optional">研究档案</span><span class="optional">/</span><b class="cut">' +
+    esc(s.market + " · " + s.product) +
+    '</b><span class="optional mono">#' +
+    job.id.slice(0, 6) +
+    "</span>" +
+    space +
+    btn(
+      "page:library",
+      '<span class="optional">搜原文</span>',
+      "search",
+      "",
+      "检索证据",
+    ) +
+    (job.status === "done"
+      ? offline
+        ? btn("md", "下载简报", "download", "border")
+        : btn("html", "离线报告", "file-text", "border") +
+          btn("xlsx", "Excel", "download", "dark")
+      : "");
+  if (job.status !== "done" && section !== "library")
+    return report(
+      phase[job.status],
+      "<p>" +
+        esc(job.error) +
+        "</p>" +
+        (["running", "queued"].includes(job.status)
+          ? btn("cancel", "取消调研", "", "border")
+          : "") +
+        steps(),
+    );
+  if (section === "library") return library();
+  if (section === "compare") return compare();
+  if (section === "trace") return trace();
+  if (section === "brief") return brief();
+  const risks = job.leads.filter((x) => x.flags.length).length;
+  $("desk").innerHTML =
+    '<section class="left"><div class="hero"><div><div class="kicker">' +
+    (s.market === "德国" ? '<span class="flag"></span>' : "") +
+    esc(s.market) +
+    "　/　" +
+    modes[s.mode] +
+    "</div><h1>" +
+    esc(s.product) +
+    "</h1><small>" +
+    job.leads.length +
+    " 个研究对象　·　" +
+    job.unique +
+    " 条证据　·　" +
+    esc(s.asof) +
+    "</small></div>" +
+    (["sample", "cloud"].includes(s.mode)
+      ? '<svg aria-hidden="true" viewBox="0 0 300 170"><use href="#' +
+        (s.mode === "sample" ? "robot" : "server") +
+        '"/></svg>'
+      : "") +
+    "</div>" +
+    warnings() +
+    '<div class="tabs">' +
+    [
+      ["all", "全部", job.leads.length],
+      ["risk", "需核查", risks],
+      [
+        "conflict",
+        "疑似矛盾",
+        job.leads.filter((x) => x.conflicts.length).length,
+      ],
+      [
+        "accepted",
+        "已保留",
+        job.leads.filter((x) => x.status === "accepted").length,
+      ],
+    ]
+      .map(([k, label, n]) =>
+        btn(
+          "tab:" + k,
+          label + '<span class="count">' + n + "</span>",
+          "",
+          tab === k ? "on" : "",
+        ),
+      )
+      .join("") +
+    "</div>" +
+    '<div class="row tools"><div class="search">' +
+    icon("search") +
+    '<input type="search" id="q" aria-label="筛选" placeholder="搜索企业、地点或引文" value="' +
+    esc(query) +
+    '"></div><select id="status" aria-label="复核状态">' +
+    opt("", "全部状态", state) +
+    Object.keys(states)
+      .map((k) => opt(k, states[k], state))
+      .join("") +
+    '</select><select id="grade" aria-label="等级">' +
+    ["", "A", "B", "C", "待核"]
+      .map((k) => opt(k, k || "全部等级", grade))
+      .join("") +
+    '</select><select id="sort" aria-label="排序">' +
+    opt("score", "优先级 ↓", sort) +
+    opt("date", "最新资料", sort) +
+    opt("count", "证据最多", sort) +
+    "</select></div>" +
+    '<table><thead><tr><th style="width:39%">研究对象</th><th style="width:22%">主要信号</th><th style="width:16%">评分</th><th style="width:10%">引文</th><th>复核</th></tr></thead><tbody id="rows"></tbody></table><div class="foot" id="count"></div></section><aside id="detail"></aside>';
+  $("q").oninput = (e) => {
+    query = e.target.value;
+    filter();
+  };
+  $("status").onchange = (e) => {
+    state = e.target.value;
+    filter();
+  };
+  $("grade").onchange = (e) => {
+    grade = e.target.value;
+    filter();
+  };
+  $("sort").onchange = (e) => {
+    sort = e.target.value;
+    filter();
+  };
+  filter();
+}
+function filter() {
+  const latest = (l) =>
+    l.evidence.reduce((v, e) => (v > e.date ? v : e.date), "");
+  shown = job.leads.filter(
+    (l) =>
+      (tab === "all" ||
+        (tab === "risk" && l.flags.length) ||
+        (tab === "conflict" && l.conflicts.length) ||
+        (tab === "accepted" && l.status === "accepted")) &&
+      (!grade || l.grade === grade) &&
+      (!state || state === l.status) &&
+      [
+        l.name,
+        l.entity,
+        ...l.evidence.flatMap((e) => [
+          e.site,
+          e.quote,
+          e.note,
+          e.topic,
+          e.label,
+        ]),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  if (sort === "date") shown.sort((a, b) => latest(b).localeCompare(latest(a)));
+  if (sort === "count")
+    shown.sort((a, b) => b.evidence.length - a.evidence.length);
+  if (!selected()) current = shown[0]?.id;
+  $("rows").innerHTML =
+    shown
+      .map(
+        (l, i) =>
+          '<tr tabindex="0" class="' +
+          (l.id === current ? "sel" : "") +
+          '" data-act="pick:' +
+          l.id +
+          '"><td><div class="row"><span class="num">' +
+          String(i + 1).padStart(2, "0") +
+          '</span><div class="cut"><b>' +
+          esc(l.name) +
+          '</b><small class="cut">' +
+          esc(l.lead.site || l.entity) +
+          '</small></div></div></td><td class="signal ' +
+          (l.conflicts.length ? "risk" : "") +
+          '">' +
+          (l.conflicts.length ? "疑似矛盾" : esc(l.lead.label)) +
+          '</td><td><div class="score">' +
+          l.score +
+          '<span class="ticks">' +
+          Array.from(
+            { length: 5 },
+            (_, i) =>
+              '<i class="' + (l.score >= 20 * (i + 1) ? "fill" : "") + '"></i>',
+          ).join("") +
+          '</span></div></td><td class="mono">' +
+          l.evidence.length +
+          '</td><td class="status ' +
+          l.status +
+          '"><i class="dot"></i>' +
+          states[l.status] +
+          "</td></tr>",
+      )
+      .join("") ||
+    '<tr><td colspan="5">没有匹配的记录。' +
+      btn("reset", "清除筛选", "", "border") +
+      "</td></tr>";
+  $("count").innerHTML =
+    "显示 " +
+    shown.length +
+    " / " +
+    job.leads.length +
+    "　·　合并 " +
+    (job.inputs - job.unique - job.invalid) +
+    " 条重复　·　无效 " +
+    job.invalid +
+    " 条" +
+    space +
+    "<kbd>↑</kbd><kbd>↓</kbd> 切换";
+  detail();
+}
+function highlight(e) {
+  let t = e.quote,
+    k = e.hit || "",
+    pos = t.toLowerCase().indexOf(k.toLowerCase());
+  return !k || pos < 0
+    ? esc(t)
+    : esc(t.slice(0, pos)) +
+        "<mark>" +
+        esc(t.slice(pos, pos + k.length)) +
+        "</mark>" +
+        esc(t.slice(pos + k.length));
+}
+function article(e, i) {
+  return (
+    '<article id="e' +
+    e.eid +
+    '" class="article ' +
+    (focus === e.eid ? "focus" : "") +
+    '"><div class="row letter"><span class="kicker">REF ' +
+    String(i + 1).padStart(2, "0") +
+    "</span>" +
+    esc(sources[e.source]) +
+    " " +
+    (e.polarity === "negative" ? '<b class="risk">否定 / 失效词</b>' : "") +
+    space +
+    '<span class="mono">' +
+    esc(e.date || "日期未知") +
+    "</span></div><h3>" +
+    esc(e.topic || e.label) +
+    '</h3><blockquote lang="en">' +
+    highlight(e) +
+    "</blockquote><p>" +
+    esc(e.note) +
+    '</p><div class="row" style="margin-top:12px"><a target="_blank" rel="noopener noreferrer" href="' +
+    esc(e.url) +
+    '">' +
+    icon("arrow-up-right") +
+    " " +
+    esc(new URL(e.url).hostname) +
+    "</a>" +
+    space +
+    btn("copy:" + e.eid, "", "copy", "compact", "复制引文和链接") +
+    '</div><small class="mono">' +
+    e.eid +
+    "　·　" +
+    esc(e.captured.slice(0, 10)) +
+    " 收录</small>" +
+    (e.parent
+      ? '<p class="mute">来源任务 #' + esc(e.parent.slice(0, 6)) + "</p>"
+      : "") +
+    "</article>"
+  );
+}
+function detail() {
+  let l = selected();
+  if (!l) {
+    $("detail").innerHTML =
+      '<div class="readbody empty">选择一条研究记录以查看证据。</div>';
+    return;
+  }
+  let i = shown.indexOf(l),
+    logs = job.history.filter((r) => r.lead === l.id);
+  let body = "";
+  if (panel === "evidence")
+    body =
+      (l.conflicts.length
+        ? '<div class="warn">同主题出现正反表述，可能属于不同时间或项目。' +
+          l.conflicts
+            .map(
+              (pair) =>
+                "<div>" +
+                pair
+                  .map((id) =>
+                    btn(
+                      "jump:" + id,
+                      "引文 " + (1 + l.evidence.findIndex((e) => e.eid === id)),
+                      "",
+                      "compact",
+                    ),
+                  )
+                  .join(" ↔ ") +
+                "</div>",
+            )
+            .join("") +
+          "</div>"
+        : "") +
+      '<div class="question"><b>下一步核查</b>' +
+      esc(
+        l.lead.next || "核实发文主体、项目地域、日期及是否存在公开采购渠道。",
+      ) +
+      "</div>" +
+      (l.ai
+        ? '<div class="question"><b>模型建议</b>' +
+          esc(l.ai.question) +
+          "<p>" +
+          esc(l.ai.quote) +
+          "</p></div>"
+        : "") +
+      l.evidence.map(article).join("");
+  if (panel === "score")
+    body =
+      "<h2>" +
+      l.score +
+      " / 100　" +
+      l.grade +
+      '</h2><p class="mute">调研顺序，不代表采购概率。以下为主证据得分与多页补分。</p><br>' +
+      Object.entries({
+        相关性: 35,
+        业务信号: 25,
+        时效: 20,
+        来源: 15,
+        多页面: 5,
+      })
+        .map(
+          ([k, max]) =>
+            '<div class="row">' +
+            k +
+            space +
+            l.reasons[k] +
+            " / " +
+            max +
+            '</div><div class="bar"><div style="width:' +
+            (100 * l.reasons[k]) / max +
+            '%"></div></div>',
+        )
+        .join("") +
+      "<p>命中词　" +
+      esc(l.lead.hit || "无") +
+      "</p><p>核查项　" +
+      esc(l.flags.join("、") || "未触发规则") +
+      '</p><p class="mute">A ≥ 85，B ≥ 65，其他为 C。非样本、疑似矛盾或信号不足保持待核，人工结论另行记录。多页可能来自同一机构。</p>';
+  if (panel === "mail")
+    body = l.draft
+      ? "<pre>" +
+        esc(l.draft) +
+        "</pre>" +
+        btn("copy:draft", "复制草稿", "copy", "border") +
+        '<p class="mute">模板草稿，未发送。请先核实企业身份。</p>'
+      : "已排除或存在未解决的矛盾，联系草稿已拦截。";
+  if (panel === "history")
+    body =
+      logs
+        .map(
+          (r) =>
+            '<div class="item"><small>v' +
+            r.rev +
+            " · " +
+            esc(r.stamp) +
+            "</small><h3>" +
+            states[r.status] +
+            "</h3><p>" +
+            esc(r.comment) +
+            "</p></div>",
+        )
+        .reverse()
+        .join("") || '<p class="empty">暂无复核记录。</p>';
+  $("detail").innerHTML =
+    '<div class="readhead"><div class="row"><span class="kicker">证据阅读器</span>' +
+    space +
+    '<span class="mono">' +
+    (i + 1) +
+    " / " +
+    shown.length +
+    "</span>" +
+    btn("prev", "", "chevron-left", "compact", "上一条") +
+    btn("next", "", "chevron-right", "compact", "下一条") +
+    "</div><h2>" +
+    esc(l.name) +
+    "</h2><small>" +
+    esc(l.entity) +
+    "　·　" +
+    esc(l.flags.join(" / ") || "多页记录") +
+    '</small><div class="tabs">' +
+    [
+      ["evidence", "原文 " + l.evidence.length],
+      ["score", "评分依据"],
+      ["mail", "英文草稿"],
+      ["history", "复核 " + logs.length],
+    ]
+      .map(([k, n]) => btn("panel:" + k, n, "", panel === k ? "on" : ""))
+      .join("") +
+    '</div></div><div class="readbody">' +
+    body +
+    "</div>" +
+    (offline
+      ? '<div class="decision mute">只读快照　·　' +
+        states[l.status] +
+        "　" +
+        esc(l.comment) +
+        "</div>"
+      : '<div class="decision"><textarea id="comment" rows="2" maxlength="1000" placeholder="记录判断依据或待确认的问题…" aria-label="复核依据">' +
+        esc(l.comment) +
+        '</textarea><div class="row"><select id="choice" aria-label="复核结论">' +
+        Object.entries(states)
+          .map(([k, v]) => opt(k, v, l.status))
+          .join("") +
+        "</select>" +
+        btn("save", "保存复核", "check", "dark") +
+        "</div></div>");
+  if (focus && $("e" + focus))
+    $("e" + focus).scrollIntoView({ block: "nearest" });
+}
+function report(title, content) {
+  $("desk").innerHTML =
+    '<section class="report"><div class="kicker">' +
+    esc(job.spec.market) +
+    "　/　" +
+    esc(job.spec.product) +
+    "</div><h1>" +
+    esc(title) +
+    "</h1>" +
+    content +
+    "</section>";
+}
+function library() {
+  report(
+    "证据检索",
+    '<p class="mute">' +
+      (offline
+        ? "在当前快照内匹配原文和摘要。"
+        : "跨任务全文检索 · 按 BM25 相关度排序，最多返回 100 条。") +
+      ' 点击结果定位原文。</p><div class="search">' +
+      icon("search") +
+      '<input id="term" maxlength="120" type="search" placeholder="例如 humanoid、焊接、AWS"></div><div id="matches"></div>',
+  );
+  let tm;
+  $("term").focus();
+  $("term").oninput = (e) => {
+    clearTimeout(tm);
+    const q = e.target.value.trim();
+    const rev = ++searchVersion;
+    tm = setTimeout(async () => {
+      try {
+        const hits =
+          !q || offline
+            ? (offline ? local() : [job])
+                .flatMap((j) =>
+                  (j.leads || []).flatMap((l) =>
+                    l.evidence.map((e) => ({
+                      ...e,
+                      job: j.id,
+                      lead: l.id,
+                      name: l.name,
+                      product: j.spec.product,
+                    })),
+                  ),
+                )
+                .filter((x) =>
+                  [x.name, x.quote, x.note, x.site, x.topic]
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(q.toLowerCase()),
+                )
+                .slice(0, 100)
+            : await api("search?q=" + encodeURIComponent(q));
+        if (rev !== searchVersion || !$("matches")) return;
+        $("matches").innerHTML =
+          "<small>" +
+          (q ? "匹配结果" : "档案预览") +
+          "　" +
+          hits.length +
+          "</small>" +
+          hits
+            .map((x) =>
+              btn(
+                "hit:" + x.job + ":" + x.lead + ":" + x.eid,
+                "<small>" +
+                  esc(x.product) +
+                  "　/　" +
+                  esc(x.date || "未知日期") +
+                  "　#" +
+                  x.job.slice(0, 6) +
+                  "</small><h3>" +
+                  esc(x.name) +
+                  "　" +
+                  esc(x.topic) +
+                  "</h3><p>" +
+                  esc(x.quote) +
+                  "</p>",
+                "",
+                "item",
+              ),
+            )
+            .join("");
+      } catch (e) {
+        err(e);
+      }
+    }, 140);
+  };
+  $("term").dispatchEvent(new Event("input"));
+}
+async function compare() {
+  const id = job.id,
+    other = files.filter(
+      (f) =>
+        f.id !== id &&
+        f.market === job.spec.market &&
+        f.product === job.spec.product &&
+        f.status === "done",
+    );
+  report(
+    "版本比较",
+    "<p>按规范化网址比对两个任务的引文指纹。未采集到的页面不会被判定为已删除。</p><br>" +
+      (other.length
+        ? '<select id="baseline" aria-label="基准任务">' +
+          other
+            .map((f) => opt(f.id, f.created + " #" + f.id.slice(0, 6)))
+            .join("") +
+          '</select><div id="changes"></div>'
+        : '<p class="empty">没有同市场、同产品的已完成任务。可导入更新后的资料再比较。</p>'),
+  );
+  if (!other.length) return;
+  $("baseline").onchange = async () => {
+    const base = $("baseline").value;
+    try {
+      const data = await api(path() + "/compare/" + base);
+      if (id !== job.id || $("baseline")?.value !== base) return;
+      $("changes").innerHTML =
+        "<h2>" +
+        data.length +
+        " 个页面发生变化</h2>" +
+        data
+          .map(
+            (x) =>
+              '<div class="item"><span class="redtext">' +
+              x.kind +
+              "</span>　" +
+              esc(x.entity) +
+              '<p><a target="_blank" rel="noreferrer" href="' +
+              esc(x.url) +
+              '">' +
+              esc(x.url) +
+              "</a></p><p>此前　" +
+              esc(x.before.join(" / ") || "无") +
+              "</p><p>本次　" +
+              esc(x.after.join(" / ") || "无") +
+              "</p></div>",
+          )
+          .join("");
+    } catch (e) {
+      err(e);
+    }
+  };
+  $("baseline").onchange();
+}
+const warnings = () =>
+  (job.warnings || [])
+    .map((x) => '<div class="warn">' + esc(x) + "</div>")
+    .join("");
+const steps = () =>
+  job.trace
+    .map(
+      (t, i) =>
+        '<div class="item row"><span class="mono redtext">' +
+        String(i + 1).padStart(2, "0") +
+        "</span>　<b>" +
+        esc(t.name) +
+        '</b>　<span class="mono">' +
+        t.duration +
+        " ms</span>　<small>" +
+        esc(t.stamp) +
+        '</small><p class="mute">' +
+        esc(t.summary) +
+        "</p></div>",
+    )
+    .join("");
+function trace() {
+  report(
+    "执行记录",
+    warnings() +
+      "<p>" +
+      modes[job.spec.mode] +
+      "　/　" +
+      (job.spec.ai ? "已请求模型辅助" : "规则引擎") +
+      "　/　执行轮次 " +
+      job.gen +
+      "　/　规则 " +
+      esc(job.version) +
+      "</p><h2>已提交的步骤</h2>" +
+      steps() +
+      '<h2>检索计划</h2><p class="mute">' +
+      (job.spec.mode === "live"
+        ? "以下为计划查询，调用失败请查看警告。"
+        : "本任务未执行网络搜索。以下为本地检索词或备选词。") +
+      "</p>" +
+      job.queries
+        .map((q) => '<div class="item">' + esc(q) + "</div>")
+        .join("") +
+      "<h2>质量检查</h2><p>输入 " +
+      job.inputs +
+      " 条，排除 " +
+      job.invalid +
+      " 条，保留 " +
+      job.unique +
+      " 条。疑似矛盾按同来源域、同类业务表述及地点进行规则匹配，需人工判断时间与对象。</p>",
+  );
+}
+const allowed = () =>
+  job.leads.filter((l) => l.status !== "rejected" && !l.blocked);
+function brief() {
+  const rows = allowed();
+  report(
+    "研究简报",
+    '<div class="row wrap"><span class="mute">截至 ' +
+      esc(job.spec.asof) +
+      " · " +
+      rows.length +
+      " 条可展示，排除或拦截 " +
+      (job.leads.length - rows.length) +
+      " 条</span>" +
+      space +
+      btn("md", "下载 Markdown", "download", "border") +
+      '</div><div class="notice">调研优先级仅用于安排核查。以下保留待复核线索，未验证企业采购意向。' +
+      (job.spec.mode === "cloud"
+        ? "云基础设施投资可能包括非 AI 业务，各公告的投资口径不可直接相加。"
+        : "") +
+      "</div>" +
+      rows
+        .map(
+          (l) =>
+            '<section class="notice"><small>' +
+            states[l.status] +
+            " · " +
+            l.lead.label +
+            " · " +
+            esc(l.lead.date || "未知日期") +
+            "</small><h3>" +
+            esc(l.name) +
+            "</h3><p>" +
+            esc(l.lead.note || l.lead.quote) +
+            "</p><p>核查建议　" +
+            esc(l.lead.next || "核对原文与发文主体") +
+            "</p><p>" +
+            esc(l.comment) +
+            "</p>" +
+            btn(
+              "hit:" + job.id + ":" + l.id + ":" + l.lead.eid,
+              "查看证据 " + l.evidence.length,
+              "arrow-right",
+              "compact redtext",
+            ) +
+            "</section>",
+        )
+        .join(""),
+  );
+}
+function download(data, ext) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(data);
+  a.download = "TradeLens-" + job.id.slice(0, 7) + "." + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+}
+function md() {
+  const clean = (s) =>
+    String(s || "")
+      .replace(/[\r\n]+/g, " ")
+      .replace(/[\\\x60*_[\]<>#|!]/g, (x) => "\\" + x);
+  const lines = [
+    "# " + clean(job.spec.market) + " · " + clean(job.spec.product),
+    job.spec.asof +
+      " ｜ " +
+      modes[job.spec.mode] +
+      " ｜ 含待复核资料，不能推断采购意向。",
+  ];
+  for (const l of allowed()) {
+    lines.push(
+      "## " + clean(l.name) + " · " + states[l.status],
+      clean(l.lead.note),
+      clean(l.lead.next),
+      clean(l.comment),
+    );
+    for (const e of l.evidence)
+      lines.push(
+        "> " + clean(e.quote),
+        clean(e.date) +
+          " · " +
+          e.eid +
+          " · <" +
+          e.canonical.replace(/[<>]/g, encodeURIComponent) +
+          ">",
+      );
+  }
+  download(
+    new Blob([lines.join("\n\n")], { type: "text/markdown;charset=utf-8" }),
+    "md",
+  );
+}
+function modal(title, content) {
+  $("modal").innerHTML =
+    '<div class="row"><h2>' +
+    title +
+    "</h2>" +
+    space +
+    btn("close", "", "x", "compact", "关闭") +
+    "</div>" +
+    content;
+  $("modal").showModal();
+}
+function add() {
+  modal(
+    "新建调研",
+    '<form id="new"><div class="fields"><label>资料来源<select id="source">' +
+      [
+        ["sample", "德国工业机器人 · 公开资料回放"],
+        ["cloud", "德国 AI 数据中心 · 公开资料回放"],
+        ["archive", "历史档案 · 检索并补查同一主体"],
+        ["case", "矛盾引文练习 · 模拟数据"],
+        ["import", "本地资料 · JSON / CSV"],
+        ["live", "联网检索 · Brave Search"],
+      ]
+        .map(([k, t]) => opt(k, t))
+        .join("") +
+      '</select></label><label>市场<input id="market" required maxlength="50"></label><label>产品<input id="product" required maxlength="80"></label><label id="kw">检索词<input id="keyword" maxlength="120" placeholder="例如 humanoid 或 焊接"></label><div id="upload"><input type="file" id="file" accept=".csv,.json"><p>UTF-8，最多 1,000 行。必填 url 和 quote。<a href="/assets/import.json" download>JSON 示例</a> · <a href="/assets/import.csv" download>CSV 示例</a></p></div><label><input type="checkbox" id="ai"> 允许模型读取主题和部分引文</label></div><p id="tip"></p><button id="go" class="dark">开始调研</button></form>',
+  );
+  $("source").onchange = () => {
+    const m = $("source").value,
+      fixed = !["import", "live", "archive"].includes(m);
+    $("market").value = fixed ? "德国" : job.spec.market;
+    $("product").value =
+      m === "cloud" ? "AI 数据中心" : fixed ? "工业机器人" : job.spec.product;
+    $("market").disabled = $("product").disabled = fixed;
+    $("ai").disabled = fixed || !config.ai;
+    $("ai").checked = false;
+    $("kw").hidden = m !== "archive";
+    $("upload").hidden = m !== "import";
+    $("go").disabled = m === "live" && !config.live;
+    $("tip").textContent = $("go").disabled
+      ? "请在启动前配置 BRAVE_API_KEY。"
+      : fixed
+        ? "本次不调用外部服务。"
+        : config.ai
+          ? "模型辅助为可选项。"
+          : "未配置模型密钥，使用规则引擎。";
+  };
+  $("source").onchange();
+  $("new").onsubmit = async (e) => {
+    e.preventDefault();
+    $("go").disabled = true;
+    try {
+      let d = {
+        mode: $("source").value,
+        product: $("product").value,
+        market: $("market").value,
+        ai: $("ai").checked,
+      };
+      if (d.mode === "archive") d.keyword = $("keyword").value;
+      if (d.mode === "import") {
+        const f = $("file").files[0];
+        if (!f || f.size > 5e6) throw Error("请选择 5 MB 以内的文件");
+        const t = (await f.text()).replace(/^\uFEFF/, "");
+        d.rows = f.name.toLowerCase().endsWith(".csv")
+          ? (await api("parse-csv", { text: t })).rows
+          : JSON.parse(t);
+      }
+      if (d.mode === "case") {
+        d.mode = "import";
+        d.rows = await (await fetch("/assets/conflict.json")).json();
+      }
+      const r = await api("jobs", d, false, {
+        "Idempotency-Key": crypto.randomUUID(),
+      });
+      $("modal").close();
+      await refresh(r.id);
+    } catch (x) {
+      err(x);
+    } finally {
+      if ($("go")) $("go").disabled = false;
+    }
+  };
+}
+async function act(cmd) {
+  const [a, b, c, d] = cmd.split(":");
+  $("alert").hidden = true;
+  if (a === "menu") return $("rail").classList.add("show");
+  $("rail").classList.remove("show");
+  if (a === "hide") return;
+  if (a === "close") return $("modal").close();
+  if (a === "help")
+    return modal(
+      "如何使用",
+      "<p>↑ ↓ 切换对象，按 / 搜原文。在右侧查看评分、核对链接和阅读联系草稿。</p><p>研究分数由规则计算。正反引文仅是风险提示，保留冲突对象前需填写依据。离线快照不写入后端。</p>",
+    );
+  if (a === "switch")
+    return modal(
+      "研究档案",
+      files
+        .map((f) =>
+          btn(
+            "load:" + f.id,
+            esc(f.alias || f.market + " · " + f.product),
+            "folder-open",
+            "item",
+          ),
+        )
+        .join(""),
+    );
+  if (a === "load" || a === "hit") {
+    if ($("modal").open) $("modal").close();
+    await load(b, c, d);
+    if (a === "hit" && innerWidth <= 900) $("detail")?.scrollIntoView();
+    return;
+  }
+  if (a === "page") {
+    section = b;
+    rail();
+    render();
+    $("desk").scrollTop = 0;
+    return;
+  }
+  if (a === "add") return add();
+  if (a === "cancel") {
+    await api(path() + "/cancel", {});
+    return load(job.id);
+  }
+  if (a === "md") return md();
+  if (a === "xlsx" || a === "html")
+    return download(await api(path() + "/export." + a, null, true), a);
+  if (a === "reset" || a === "tab") {
+    tab = b || "all";
+    state = grade = query = focus = "";
+    panel = "evidence";
+    return render();
+  }
+  if (a === "panel" || a === "jump") {
+    panel = a === "jump" ? "evidence" : b;
+    focus = a === "jump" ? b : "";
+    return detail();
+  }
+  if (!shown.length) return;
+  if (["next", "prev", "pick"].includes(a)) {
+    const i = shown.indexOf(selected());
+    current =
+      a === "pick"
+        ? b
+        : shown[(i + (a === "next" ? 1 : -1) + shown.length) % shown.length].id;
+    focus = "";
+    filter();
+    if (innerWidth <= 900) $("detail").scrollIntoView();
+    else document.querySelector("tr.sel")?.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  const l = selected();
+  if (a === "copy") {
+    const e = l.evidence.find((x) => x.eid === b);
+    const t = b === "draft" ? l.draft : e.quote + "\n" + e.url;
+    try {
+      await navigator.clipboard.writeText(t);
+      notify("已复制");
+    } catch {
+      modal("复制内容", "<pre>" + esc(t) + "</pre>");
+    }
+    return;
+  }
+  if (a === "save") {
+    const id = job.id,
+      updated = await api(path() + "/review/" + l.id, {
+        rev: l.rev,
+        status: $("choice").value,
+        comment: $("comment").value,
+      });
+    if (job.id !== id) return;
+    job = updated;
+    render();
+    notify("已保存复核记录");
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (b) act(b.dataset.act).catch(err);
+  else if (!$("rail").contains(e.target)) $("rail").classList.remove("show");
+});
+document.addEventListener("keydown", (e) => {
+  if (
+    $("modal").open ||
+    ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) ||
+    e.ctrlKey ||
+    e.metaKey
+  )
+    return;
+  if (e.key === "/" && job) {
+    e.preventDefault();
+    act("page:library").catch(err);
+    return;
+  }
+  if (section !== "desk" || !$("rows")) return;
+  if (e.key === "Enter" && e.target.tagName === "TR") e.target.click();
+  if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+    e.preventDefault();
+    act(e.key === "ArrowUp" ? "prev" : "next").catch(err);
+  }
+});
+(async () => {
+  if (!offline) config = await api("config");
+  const first =
+    offline && local().find((j) => j.spec.mode === location.hash.slice(1));
+  await refresh(first ? first.id : undefined);
+  if (offline)
+    window.addEventListener("hashchange", () => {
+      const j = local().find((x) => x.spec.mode === location.hash.slice(1));
+      if (j) load(j.id).catch(err);
+    });
+})().catch(err);
+</script></body></html>

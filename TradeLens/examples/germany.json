@@ -1,0 +1,98 @@
+[
+  {
+    "name": "BMW Group",
+    "site": "Regensburg",
+    "date": "2023-05-02",
+    "topic": "自动化漆面处理",
+    "quote": "KI-gesteuerte Roboter bearbeiten jedes Fahrzeug individuell nach objektiven Qualitätsstandards",
+    "note": "雷根斯堡工厂采用 AI 控制的机器人处理漆面。",
+    "angle": "paint-shop inspection",
+    "next": "确认现有系统的维护周期及视觉检测集成商。",
+    "url": "https://www.press.bmwgroup.com/deutschland/article/detail/T0411621DE/automatisierte-oberflaechenbearbeitung-im-bmw-group-werk-regensburg-%E2%80%93-digitaler-dreiklang-in-der-lackiererei?language=de",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Audi",
+    "site": "Neckarsulm",
+    "date": "2026-03",
+    "topic": "焊接飞溅清理",
+    "quote": "An AI-controlled grinding robot takes over the ergonomically challenging task of removing the weld spatter.",
+    "note": "内卡苏尔姆工厂使用 AI 控制的打磨机器人清除焊接飞溅。",
+    "angle": "robotic grinding",
+    "next": "核对打磨工具寿命、换刀频率和检测接口。",
+    "url": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/36739/file/7895f1c5936bb20c2c19e5abee2c0d9172962c29/260317_Audi_in_Neckarsulm_2026_EN.pdf#page=2",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Volkswagen",
+    "site": "Zwickau",
+    "date": "2019-11-01",
+    "topic": "历史产线改造",
+    "quote": "1,700 production robots will be used at Zwickau. Much of the existing equipment will be reused",
+    "note": "茨维考工厂当年的规划提及生产机器人，也明确会复用已有设备。",
+    "angle": "production line retrofits",
+    "next": "先查当前产线和改造计划，不沿用旧数量估算需求。",
+    "url": "https://www.volkswagen-newsroom.com/en/production-start-of-volkswagen-id3-6348/facts-and-figures-6354",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Mercedes-Benz",
+    "site": "Berlin",
+    "date": "2025-03-18",
+    "topic": "厂内物流试验",
+    "quote": "Mercedes-Benz is currently testing the integration of humanoid robots in production with an initial focus on repetitive tasks within intralogistics.",
+    "note": "公司披露人形机器人试验，首先关注厂内物流重复任务。",
+    "angle": "intralogistics pilots",
+    "next": "核实试点是否扩大及安全验证由谁负责。",
+    "url": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Porsche",
+    "site": "Leipzig",
+    "date": "2022-10-03",
+    "topic": "生产辅助",
+    "quote": "The Porsche plant in Leipzig uses special state-of-the-art robots, which simplify work for the employees.",
+    "note": "莱比锡工厂披露过机器人辅助生产的应用。",
+    "angle": "robot-assisted production",
+    "next": "补查近期工厂更新，再判断是否值得接触。",
+    "url": "https://newsroom.porsche.com/en/2022/company/porsche-leipzig-location-production-plant-diamond-christophorus-402-29828.html",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Schaeffler",
+    "site": "全球生产网络",
+    "date": "2026-01-13",
+    "topic": "人形机器人采购协议",
+    "quote": "Partnership includes supply agreement for actuators and purchase agreement for humanoids for Schaeffler’s global production network",
+    "note": "公告披露人形机器人采购协议，适用范围为全球生产网络，未指定德国单厂。",
+    "angle": "humanoid robot integration",
+    "next": "已有合作方，先核实外围检测、集成与运维是否有外部合作通道。",
+    "url": "https://www.schaeffler.com/en/investor-relations/events-publications/ir-releases/ir_releases_detail.jsp?id=88159744",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Schaeffler AG",
+    "site": "全球生产网络",
+    "date": "2026-04-22",
+    "topic": "人形机器人集成",
+    "quote": "Partnership covers supply agreement for rotary actuators and integration of AEON humanoids into global production network",
+    "note": "与 Hexagon Robotics 的合作涉及执行器供货及人形机器人集成。",
+    "angle": "humanoid robot integration",
+    "next": "核对现有供应体系与合作边界。",
+    "url": "https://www.schaeffler.com/de/investor-relations/veranstaltungen-publikationen/ir-mitteilungen/ir_releases_detail.jsp?id=88184988",
+    "captured": "2026-12-22"
+  },
+  {
+    "name": "Porsche AG",
+    "site": "Leipzig",
+    "date": "2014-08-28",
+    "topic": "车身焊接",
+    "quote": "At station 1810 in the new body construction area of Porsche’s Leipzig plant, three yellow robots perform their perfect choreography.",
+    "note": "历史报道记录了莱比锡工厂车身车间的机器人作业。",
+    "angle": "body shop automation",
+    "next": "历史背景，需更新。",
+    "url": "https://newsroom.porsche.com/en/products/made-perfect-1-the-body-of-the-macan-10763.html",
+    "captured": "2026-12-22"
+  }
+]

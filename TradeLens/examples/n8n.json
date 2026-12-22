@@ -1,0 +1,101 @@
+{
+  "name": "TradeLens · 海外市场调研",
+  "nodes": [
+    {
+      "name": "手动开始",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "5fb0afa6-8245-462d-8dd5-0a7617a2ffd0",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "研究主题",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{market:\"德国\",product:\"工业机器人\",mode:\"sample\",ai:false}}];"
+      },
+      "id": "5fb0afa6-8245-462d-8dd5-0a7617a2ffd1",
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "name": "执行 TradeLens",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/api/workflow",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 65000
+        }
+      },
+      "id": "5fb0afa6-8245-462d-8dd5-0a7617a2ffd2",
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "name": "输出证据",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const r=$input.first().json;\nif(r.status!=='done'||!r.leads.length)return [{json:r}];\nreturn r.leads.map(x=>({json:{job:r.id,...x,warnings:r.warnings}}));"
+      },
+      "id": "5fb0afa6-8245-462d-8dd5-0a7617a2ffd3",
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "手动开始": {
+      "main": [
+        [
+          {
+            "node": "研究主题",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "研究主题": {
+      "main": [
+        [
+          {
+            "node": "执行 TradeLens",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "执行 TradeLens": {
+      "main": [
+        [
+          {
+            "node": "输出证据",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

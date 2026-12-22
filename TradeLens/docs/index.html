@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TradeLens — 海外市场证据工作台</title>
+    <meta
+      name="description"
+      content="在企业公告中查找原文、核对相互矛盾的线索，生成可追溯的研究简报。"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --red: #be4124;
+        --ink: #1f2420;
+        --line: #d5d6cb;
+        color: var(--ink);
+        background: #f7f7f2;
+        margin: 0;
+        font:
+          15px/1.65 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button,
+      a {
+        transition:
+          color 0.15s,
+          background 0.15s;
+      }
+      a:hover {
+        color: var(--red);
+      }
+      .wrap {
+        width: min(1220px, 91%);
+        margin: auto;
+      }
+      header,
+      nav,
+      .logo,
+      .row,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        height: 82px;
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-size: 24px;
+        font-weight: 720;
+        letter-spacing: -1.1px;
+        gap: 8px;
+      }
+      .logo svg {
+        width: 32px;
+      }
+      .mono,
+      .tag,
+      small {
+        font:
+          12px/1.6 Consolas,
+          monospace;
+        letter-spacing: 0.06em;
+      }
+      .tag {
+        color: var(--red);
+        font-weight: bold;
+      }
+      .go,
+      .box {
+        border-radius: 5px;
+        font-size: 14px;
+        padding: 10px 16px;
+        display: inline-flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .go {
+        color: white;
+        background: var(--ink);
+      }
+      .go:hover {
+        background: var(--red);
+        color: white;
+      }
+      .box {
+        border: 1px solid #c9cabe;
+      }
+      nav {
+        font-size: 14px;
+        gap: 30px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 5%;
+        align-items: center;
+        padding: clamp(48px, 6vw, 88px) 0;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 4.6vw, 73px);
+        line-height: 1.16;
+        letter-spacing: -0.048em;
+        margin: 17px 0 23px;
+        font-weight: 760;
+      }
+      .hero h1 span {
+        color: var(--red);
+      }
+      p {
+        color: #61655d;
+        margin: 0;
+        max-width: 32em;
+        line-height: 1.85;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      .hero .row {
+        gap: 10px;
+        margin: 29px 0 15px;
+        flex-wrap: wrap;
+      }
+      .hero .go {
+        background: var(--red);
+        padding: 13px 21px;
+        font-size: 15px;
+      }
+      .hero .go:hover {
+        background: #9a3119;
+      }
+      .hero .box {
+        padding: 12px 20px;
+      }
+      small {
+        color: #72766f;
+      }
+      .notebook {
+        background: #fffefa;
+        border: 1px solid #cbcdc0;
+        box-shadow:
+          5px 5px 0 #efefe7,
+          6px 6px 0 #cfd0c6;
+        position: relative;
+      }
+      .notebook .cap {
+        display: flex;
+        justify-content: space-between;
+        padding: 13px 23px;
+        border-bottom: 1px solid var(--line);
+        background: repeating-linear-gradient(
+          -45deg,
+          #f3f3eb,
+          #f3f3eb 1px,
+          #fafaf6 1px,
+          #fafaf6 4px
+        );
+      }
+      .evidence {
+        padding: 23px 28px 0;
+      }
+      .evidence blockquote {
+        font:
+          clamp(19px, 1.65vw, 26px)/1.35 Georgia,
+          serif;
+        margin: 9px 0 24px;
+      }
+      .evidence + .evidence {
+        border-top: 1px dashed var(--line);
+      }
+      mark {
+        background: #ffdcc0;
+        color: inherit;
+      }
+      .bottom {
+        border-top: 1px solid var(--line);
+        background: #f6f5ed;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 25px;
+        font-size: 14px;
+      }
+      .bottom button {
+        margin-left: auto;
+        padding: 4px 0;
+        border: none;
+        background: none;
+        color: var(--red);
+        font-weight: bold;
+      }
+      .red {
+        color: var(--red);
+      }
+      .section {
+        border-top: 1px solid var(--line);
+        padding: 32px 0 55px;
+      }
+      .section h2 {
+        font-size: 30px;
+        line-height: 1.3;
+        margin: 8px 0;
+      }
+      .section .row {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin: 20px 0 14px;
+      }
+      .tabs button {
+        font-size: 14px;
+        background: transparent;
+        border: 0;
+        border-radius: 5px;
+        padding: 9px 16px;
+      }
+      .tabs button[aria-pressed="true"] {
+        color: white;
+        background: var(--ink);
+      }
+      .tabs button:hover {
+        color: var(--red);
+      }
+      .tabs button[aria-pressed="true"]:hover {
+        color: white;
+      }
+      .tabs a {
+        margin-left: auto;
+        align-self: center;
+        font-size: 14px;
+        color: var(--red);
+      }
+      iframe {
+        width: 100%;
+        display: block;
+        border: 1px solid #cccfc5;
+        border-radius: 7px;
+        height: min(860px, 86vh);
+        background: white;
+      }
+      footer {
+        border: 0;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5%;
+        margin: 18px 0;
+      }
+      .notes h3 {
+        margin: 6px 0;
+      }
+      .notes p {
+        font-size: 14px;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ca7253;
+        outline-offset: 3px;
+      }
+      @media (max-width: 930px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 33px;
+        }
+        .hero h1 {
+          font-size: clamp(38px, 8vw, 60px);
+        }
+        .notes {
+          display: block;
+        }
+        .notes div {
+          margin: 24px 0;
+        }
+        .evidence {
+          padding: 20px 18px 0;
+        }
+        nav {
+          gap: 15px;
+        }
+        .bottom {
+          padding: 13px 14px;
+        }
+        .logo {
+          font-size: 21px;
+        }
+        .section h2 {
+          font-size: 24px;
+        }
+      }
+      @media (max-width: 590px) {
+        .hide {
+          display: none;
+        }
+        header {
+          height: 65px;
+        }
+        .hero {
+          padding: 35px 0;
+        }
+        .hero p {
+          font-size: 15px;
+        }
+        .go,
+        .box {
+          padding: 8px 12px;
+        }
+        .hero .row a {
+          padding: 11px 13px;
+          font-size: 14px;
+        }
+        .tabs button {
+          font-size: 13px;
+          padding: 8px;
+        }
+        .tabs a {
+          margin: 5px 0 0;
+          width: 100%;
+        }
+        .bottom {
+          font-size: 13px;
+        }
+        .notebook .cap {
+          padding: 11px 16px;
+        }
+        .section {
+          padding: 26px 0;
+        }
+        footer {
+          height: auto;
+          padding: 15px 0;
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <circle cx="15" cy="15" r="12" stroke="#242520" stroke-width="3" />
+            <path d="M23 23l9 9" stroke="#242520" stroke-width="4" />
+            <path
+              stroke="#d44526"
+              stroke-width="3.2"
+              d="M0 17h11l5-9 3 13 3-8h10"
+            /></svg
+          >TradeLens
+        </div>
+        <nav>
+          <a href="#demo" class="hide">交互演示</a
+          ><a href="#inside" class="hide">工作原理</a
+          ><a class="go" href="https://github.com/jiaozi-creator/TradeLens"
+            >GitHub ↗</a
+          >
+        </nav>
+      </header>
+      <main>
+        <section class="hero">
+          <div>
+            <div class="tag">TRADELENS　/　海外市场调研</div>
+            <h1>从一条线索，<br />查到<span>原始证据。</span></h1>
+            <p>
+              把多语种企业公告整理成可复核的研究清单。对照原文、发现矛盾，再把判断依据一起交给团队。
+            </p>
+            <div class="row">
+              <a href="#demo" class="go">进入工作台　↓</a
+              ><a href="TradeLens.xlsx" class="box" download>下载 Excel 样表</a>
+            </div>
+            <small>公开资料快照 · 免登录 · 无需 API 密钥</small>
+          </div>
+          <div class="notebook">
+            <div class="cap mono">
+              <b>ATLAS　/　BERLIN</b><span>模拟案例　01</span>
+            </div>
+            <div class="evidence">
+              <span class="mono">2026.02.15　/　签约消息</span>
+              <blockquote lang="en">
+                A purchase agreement for industrial robots
+                <mark>has been signed</mark> for the Berlin site.
+              </blockquote>
+            </div>
+            <div id="second" class="evidence" hidden>
+              <span class="mono">2026.04.12　/　后续澄清</span>
+              <blockquote lang="en">
+                There is <mark>no purchase agreement</mark> for industrial
+                robots at the Berlin site.
+              </blockquote>
+            </div>
+            <div class="bottom">
+              <b class="red" id="verdict" aria-live="polite"
+                >仅凭这一条，能确认签约吗？</b
+              ><button id="toggle" aria-expanded="false" aria-controls="second">
+                补查后续 ↗
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="demo" class="section">
+          <div class="row">
+            <div>
+              <div class="tag">01　/　WORKSPACE</div>
+              <h2>亲手核对一条线索</h2>
+            </div>
+            <p id="hint">选择企业，在原文和评分依据之间切换。</p>
+          </div>
+          <div class="tabs">
+            <button data-mode="sample" aria-pressed="true">工业机器人</button
+            ><button data-mode="cloud" aria-pressed="false">AI 数据中心</button
+            ><button data-mode="import" aria-pressed="false">
+              矛盾引文练习</button
+            ><a id="open" href="demo.html#sample" target="_blank" rel="noopener"
+              >全屏打开 ↗</a
+            >
+          </div>
+          <iframe
+            title="TradeLens 只读研究工作台"
+            src="demo.html#sample"
+          ></iframe>
+        </section>
+        <section class="section" id="inside">
+          <div class="tag">02　/　UNDER THE HOOD</div>
+          <h2>本地版如何处理资料</h2>
+          <div class="notes">
+            <div>
+              <h3>01　检索与补查</h3>
+              <p>
+                用 SQLite FTS5 和 BM25
+                找到含关键词的引文，再补查同一市场、同一来源域的其他记录。否定消息也能进入复核范围。
+              </p>
+            </div>
+            <div>
+              <h3>02　核对冲突</h3>
+              <p>
+                规则检查采购协议、询价和试验的正反表述。若发现矛盾，暂停生成可用的联系草稿，保留原文和人工判断。
+              </p>
+            </div>
+            <div>
+              <h3>03　保留变更记录</h3>
+              <p>
+                按网址与引文指纹对比两版资料。每次复核独立留档，可导出 Excel
+                台账、Markdown 简报和离线报告。
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://github.com/jiaozi-creator/TradeLens#quick-start"
+            class="box"
+            >本地安装说明 ↗</a
+          >
+        </section>
+      </main>
+      <footer>
+        <b>TradeLens　/　v2.0</b
+        ><span>公开演示仅展示样本。调研优先级不代表采购意愿。</span>
+      </footer>
+    </div>
+    <script>
+      const q = (s) => document.querySelector(s);
+      q("#toggle").onclick = () => {
+        const n = q("#second");
+        n.hidden = !n.hidden;
+        q("#toggle").setAttribute("aria-expanded", String(!n.hidden));
+        q("#toggle").textContent = n.hidden ? "补查后续 ↗" : "收起后续 ↑";
+        q("#verdict").textContent = n.hidden
+          ? "仅凭这一条，能确认签约吗？"
+          : "疑似矛盾 · 联系草稿已拦截";
+      };
+      document.querySelectorAll("[data-mode]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            let mode = b.dataset.mode;
+            document
+              .querySelectorAll("[data-mode]")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            q("iframe").src = q("#open").href = "demo.html#" + mode;
+            q("#hint").textContent = {
+              sample: "选择企业，在原文和评分依据之间切换。",
+              cloud: "对比投运和扩容公告，检查项目时间。",
+              import: "两条相反的引文，为什么联系草稿被拦截？",
+            }[mode];
+          }),
+      );
+    </script>
+  </body>
+</html>

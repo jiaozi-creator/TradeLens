@@ -1,0 +1,18 @@
+[
+  {
+    "name": "示例工厂（模拟）",
+    "url": "https://factory.example.org/news",
+    "date": "2026-05-10",
+    "quote": "We are testing industrial robots at the assembly line."
+  },
+  {
+    "name": "示例工厂（模拟）",
+    "url": "https://factory.example.org/news?utm_medium=feed",
+    "quote": "We are testing industrial robots at the assembly line."
+  },
+  {
+    "name": "示例工厂（模拟）",
+    "url": "https://factory.example.org/update",
+    "quote": "We have not signed a purchase agreement for industrial robots."
+  }
+]
